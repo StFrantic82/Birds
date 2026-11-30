@@ -445,8 +445,10 @@ class Game{
     for(const p of this.players){ for(let i=0;i<4;i++){ const c=await this.ask(p,{title:`Gardez 4 cartes : défaussez-en 4 (${i+1}/4)`,cards:true,options:p.hand.map(id=>({label:this.card(id).name,value:id,card:id,score:-this.cardValue(p,id)}))}); p.hand.splice(p.hand.indexOf(c),1); this.discardPile.push(c); }
       this.log(`${p.name} garde 4 cartes et en défausse 4.`); }
     this.io.render(); }
+  extraTurnNow(){const p=this.players[this.current]; if(p&&p.extraTurn>0){p.extraTurn--; this.log(`${p.name} rejoue un tour.`); return true;} return false;} // Chameleon : le même joueur rejoue
   async run(){ if(this.advanced) await this.advancedSetup(); else for(const p of this.players) await this.choosePersonal(p);
     while(!this.over){ await this.takeTurnUndoable();
+      if(this.extraTurnNow()){ await this.io.sleep(50); continue; }
       this.current=(this.current+1)%this.players.length;
       if(this.current===0){ if(this.endTriggered){this.over=true; break;} this.round++; }
       await this.io.sleep(50);}
@@ -515,7 +517,7 @@ class Game{
       const pool=g.deck.slice(); g.players.forEach(x=>{ if(x.i!==mi) pool.push(...x.hand);}); shuffle(pool);
       g.players.forEach(x=>{ if(x.i!==mi){ const n=x.hand.length; x.hand=pool.splice(0,n);} }); g.deck=pool; }};
     RNG=mulberry(D.seed); const r0=g.round, n=g.players.length; let guard=0, myT=0; const H=D.L.h||0;
-    try{ while(!g.over&&guard++<400){ await g.takeTurn(); g.current=(g.current+1)%n; if(g.current===0){ if(g.endTriggered){g.over=true; break;} g.round++; if(g.round-r0>40) break; } if(H&&g.current===mi&&!g.endTriggered&&++myT>=H) break; } }
+    try{ while(!g.over&&guard++<400){ await g.takeTurn(); if(g.extraTurnNow()) continue; g.current=(g.current+1)%n; if(g.current===0){ if(g.endTriggered){g.over=true; break;} g.round++; if(g.round-r0>40) break; } if(H&&g.current===mi&&!g.endTriggered&&++myT>=H) break; } }
     catch(e){ if(!ok){ RNG=pR; NOISE=pN; D.desync=(D.desync||0)+1; if(window.LAS) window.LAS.DESYNC=(window.LAS.DESYNC||0)+1; return null; } RNG=pR; NOISE=pN; return 0; }
     RNG=pR; NOISE=pN; if(!ok) return null;
     if(H&&!g.over) return 5*g.winProb(mi);
@@ -637,7 +639,7 @@ class Game{
     const pool=g.deck.slice(); g.players.forEach(x=>{ if(x.i!==mi) pool.push(...x.hand);}); shuffle(pool);
     g.players.forEach(x=>{ if(x.i!==mi){ const n=x.hand.length; x.hand=pool.splice(0,n);} }); g.deck=pool;
     g.players[mi].forced=cand; const r0=g.round, n=g.players.length; let guard=0;
-    try{ while(!g.over&&guard++<400){ await g.takeTurn(); g.current=(g.current+1)%n; if(g.current===0){ if(g.endTriggered){g.over=true; break;} g.round++; if(g.round-r0>40) break; } } }catch(e){ return 0; }
+    try{ while(!g.over&&guard++<400){ await g.takeTurn(); if(g.extraTurnNow()) continue; g.current=(g.current+1)%n; if(g.current===0){ if(g.endTriggered){g.over=true; break;} g.round++; if(g.round-r0>40) break; } } }catch(e){ return 0; }
     const me=g.players[mi], opp=Math.max(...g.players.filter(x=>x.i!==mi).map(x=>x.stars));
     const win=me.stars>opp||(me.stars===opp&&g.players.filter(x=>x.i!==mi).every(x=>me.chicks>x.chicks||(me.chicks===x.chicks&&me.eggs>=x.eggs)));
     return (win?4:0)+(me.stars-opp)-(win?0.12*(g.round-r0):0);}

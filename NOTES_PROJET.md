@@ -15,6 +15,7 @@ Derniers changements (25 au 26 novembre) :
 
 Reste à faire ou à surveiller :
 
+- Chameleon (A1) : la capacité à 5 Écailles fait rejouer un tour complet (et non plus une action au choix), puis la carte est sacrifiée (`p.extraTurn`, `extraTurnNow` dans engine.js, aussi dans les simulations de l'IA). Corrigé le 30 novembre.
 - Jeu en ligne, mise en place avancée : l'invité ne voyait pas les objectifs proposés au draft (l'hôte envoyait l'indice au lieu de l'objectif). Corrigé le 30 novembre (`PV`/`serQ` dans ui.js).
 - C01 à 3-4 joueurs : seuil corrigé à 3 3 3 3 le 30 novembre (confirmé par l'auteur, l'image était juste).
 - Swans (Mouette) : équilibré avec l'IA simple, mais 59 % ±11 avec la vraie IA sur 80 parties ; à confirmer.
@@ -63,6 +64,7 @@ Italien : Poussin / Pulcino, Œuf / Uovo, Nid / Nido, Sanctuaire / Santuario, At
 - **Reliques à Étoile** : l'Étoile est posée sur la carte, puis rejoint le plateau quand la condition est remplie.
 - **Mouettes** : 4 niveaux. Niv. 1 : Couvée = 1 Œuf. Niv. 2 : + 1 case Anciens. Niv. 3 : + tag joker. Niv. 4 : en l'atteignant (une seule fois), retirer de son plateau le bâtiment le moins cher **du type de son choix**. Gagner une Mouette = en prendre une nouvelle au niveau 1 **ou** en améliorer une. Une Mouette compte comme un Oiseau de coût égal à son niveau.
 - **Chemin des Anciens** : 12 cases, piste infinie. Case 3 : nourriture au choix. Case 5 : gagner ou améliorer une Mouette. Case 7 : Rune. Case 9 : 1 Poussin ou jusqu'à 2 Écailles. Case 12 : Étoile. L'affichage commence à 0, la case de départ devient 12 après un tour.
+- **Chameleon** : ◈ 5 Écailles = rejouer un tour complet, puis sacrifier la carte.
 - **Sacrifier** = détruire une de ses cartes en jeu (une Mouette compte). **Défausser** = depuis la main.
 - **Search the next X cards** : garder 1 carte, défausser les autres. Archivist = deux recherches de 3.
 - **Supply Crate** : pour chaque Oiseau joué, on peut dépenser 1 graine ou 1 fruit pour réduire son coût de 2.

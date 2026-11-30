@@ -4,6 +4,8 @@ let LANG='fr'; try{LANG=localStorage.getItem('birds_lang')||'fr';}catch(e){}
 const N='([^.!?:;,()—]+?)'; // nom de joueur / carte
 const ISL={Prairie:'Meadow',Jungle:'Jungle','Désert':'Desert',Montagne:'Mountain',Toundra:'Tundra',Marais:'Marsh'};
 const R=[
+[/^(.+) jouera un tour de plus \(Chameleon\)\.$/,'$1 will take an extra turn (Chameleon).'],[/^(.+) rejoue un tour\.$/,'$1 takes another turn.'],
+[/^⚡\ 1\ Écaille\ par\ tag\ différent\.\ ◈\ 5\ Écailles\ :\ rejouer\ un\ tour,\ puis\ sacrifier\ cette\ carte\.$/,'⚡ 1 Dragonscale per different tag. ◈ 5 Dragonscales: take another turn, then sacrifice this card.'],
 // ---------- phrases entières / UI ----------
 [/^Lancer la partie$/,'Start game'],[/^Nombre de joueurs$/i,'Number of players'],[/^Joueurs$/i,'Players'],[/^Vitesse des IA$/i,'AI speed'],
 [/^Langue$/i,'Language'],[/^Lente$/,'Slow'],[/^Normale$/,'Normal'],[/^Rapide$/,'Fast'],[/^Éclair$/,'Instant'],[/^Humain$/,'Human'],[/^IA$/,'AI'],

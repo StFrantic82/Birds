@@ -7,6 +7,8 @@ const BAT={Nid:'Nido',Sanctuaire:'Santuario',Atelier:'Laboratorio'};
 const isl=i=>ISL[i]||i;
 const pl=(n,s,p)=>n>1?p:s;
 const R=[
+[/^(.+) jouera un tour de plus \(Chameleon\)\.$/,'$1 giocherà un turno in più (Chameleon).'],[/^(.+) rejoue un tour\.$/,'$1 gioca un altro turno.'],
+[/^⚡\ 1\ Écaille\ par\ tag\ différent\.\ ◈\ 5\ Écailles\ :\ rejouer\ un\ tour,\ puis\ sacrifier\ cette\ carte\.$/,'⚡ 1 Scaglia per ogni tag diverso. ◈ 5 Scaglie: gioca un altro turno, poi sacrifica questa carta.'],
 // ---------- interface ----------
 [/^Lancer la partie$/,'Inizia la partita'],[/^Nombre de joueurs$/i,'Numero di giocatori'],[/^Joueurs$/i,'Giocatori'],[/^Vitesse des IA$/i,'Velocità delle IA'],
 [/^Langue$/i,'Lingua'],[/^Lente$/,'Lenta'],[/^Normale$/,'Normale'],[/^Rapide$/,'Veloce'],[/^Éclair$/,'Istantanea'],[/^Humain$/,'Umano'],[/^IA$/,'IA'],

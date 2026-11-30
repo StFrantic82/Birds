@@ -18,7 +18,7 @@ const RF={rune:'1 Rune',shrine:'1 Sanctuaire',star:'1 Étoile'};
 const ISL={marsh:'Marais',meadow:'Prairie',jungle:'Jungle',desert:'Désert',mountain:'Montagne',tundra:'Toundra'};
 const reqB=(type,isl)=>({f:R.bld(type,isl),l:`${type==='workshop'?'Atelier':'Nid'} en ${ISL[isl]}`});
 const ALLIES=[
- ALLY(1,'Chameleon',3,null,0,[{f:R.rune,l:'1 Rune'},{f:R.shrine,l:'1 Sanctuaire'},{f:R.star,l:'1 Étoile'}],'⚡ 1 Écaille par tag différent. ◈ 5 Écailles : une action au choix, puis sacrifier cette carte.',1),
+ ALLY(1,'Chameleon',3,null,0,[{f:R.rune,l:'1 Rune'},{f:R.shrine,l:'1 Sanctuaire'},{f:R.star,l:'1 Étoile'}],'⚡ 1 Écaille par tag différent. ◈ 5 Écailles : rejouer un tour, puis sacrifier cette carte.',1),
  ALLY(2,'Beaver',3,null,0,[{f:R.diff3,l:'3 tags différents'}],'⚡ Construire sur n\'importe quelle île.'),
  ALLY(3,'Ant',3,null,0,[{f:R.treesAll,l:'Poussins sur arbres gris, jaune et vert'}],'⚡ Défausser des cartes couvrant les 5 tags : 1 Étoile.'),
  ALLY(4,'Squirrel',3,null,0,[{f:R.same3,l:'3 tags identiques'}],'⚡ 1 nourriture au choix. ↻ 1 nourriture au choix.'),
@@ -107,7 +107,7 @@ const yes=(g,p,title,score)=>g.ask(p,{title,options:[{label:'Oui',value:true,sco
 const selfSac=(g,p,e)=>{const k=p.tableau.indexOf(e); if(k>=0){p.tableau.splice(k,1); g.log(`${p.name} sacrifie ${g.card(e.id).name}.`); if(g.has(p,'OP8')){p.hand.push(e.id); g.log(`Soul Reliquary : ${g.card(e.id).name} revient dans la main de ${p.name}.`);} else g.discardPile.push(e.id);}};
 const wormBuild=type=>async(g,p)=>{ if(p.food.worm>0&&p.left[type].length&&g.buildTargets(window.BirdsGame.ISLANDS[p.flock]).length&&await yes(g,p,`Dépenser 1 ver pour construire gratuitement ${BF(type)} ici ?`,2)){p.food.worm--; await g.buildFreeHere(p,type);}};
 const FX={
- A1:{i:async(g,p,e)=>g.placeDSthis(p,e,g.diffTags(p)),dc:5,d:async(g,p,e)=>{await g.anyAction(p); selfSac(g,p,e);}},
+ A1:{i:async(g,p,e)=>g.placeDSthis(p,e,g.diffTags(p)),dc:5,d:async(g,p,e)=>{p.extraTurn=(p.extraTurn||0)+1; g.log(`${p.name} jouera un tour de plus (Chameleon).`); selfSac(g,p,e);}}, // rejouer un tour complet après celui-ci
  A2:{i:async(g,p)=>g.actionAnyIsland(p,'build')},
  A3:{i:async(g,p)=>g.antStar(p)},
  A4:{i:async(g,p)=>g.gainAnyFood(p,1),b:async(g,p)=>g.gainAnyFood(p,1)},
