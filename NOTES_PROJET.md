@@ -15,6 +15,7 @@ Derniers changements (25 au 26 novembre) :
 
 Reste à faire ou à surveiller :
 
+- Fin de partie (30 novembre) : la fenêtre des résultats propose « Voir la table » (ferme la fenêtre ; bouton 🏆 en haut et bouton dans le cadre d'action pour la rouvrir) et « Statistiques de la partie » (tableau par joueur : Étoiles avec la manche, Colonies, objectif perso, actions, cartes en jeu, bâtiments, Runes, Anciens, nourriture… ; `gameStatsHTML` dans ui.js, lu dans l'état du jeu donc aussi pour un invité en ligne). Traduit EN / IT.
 - Chameleon (A1) : la capacité à 5 Écailles fait rejouer un tour complet (et non plus une action au choix), puis la carte est sacrifiée (`p.extraTurn`, `extraTurnNow` dans engine.js, aussi dans les simulations de l'IA). Corrigé le 30 novembre.
 - Jeu en ligne, mise en place avancée : l'invité ne voyait pas les objectifs proposés au draft (l'hôte envoyait l'indice au lieu de l'objectif). Corrigé le 30 novembre (`PV`/`serQ` dans ui.js).
 - C01 à 3-4 joueurs : seuil corrigé à 3 3 3 3 le 30 novembre (confirmé par l'auteur, l'image était juste).

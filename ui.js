@@ -120,7 +120,7 @@ const BTYPE=l=>{const m=/\b(Nid|Sanctuaire|Atelier)\b/.exec(l||''); return m?{Ni
 const bico=(t,c)=>`<i class="bico wood${String(c).toLowerCase()==='#ffffff'?' wt':''}" style="--c:${c};--ico:${IC(t,c)}"></i>`;
 function undoBtn(Q){ if(!canUndo()) return; const b=el('button','ob undo','↶ Annuler mon dernier choix'); b.title='Revenir au choix précédent (Ctrl+Z)'; b.onclick=undo; const h=Q.querySelector('.qt'); h.appendChild(b);}
 function renderPrompt(){const Q=$('#prompt'); Q.innerHTML=''; const perso=renderPersonal(); Q.hidden=!!perso; if(perso) return;
-  if(G.over){Q.innerHTML='<div class="qt">Partie terminée</div>'; return;}
+  if(G.over){Q.innerHTML='<div class="qt">Partie terminée</div>'; if(END_R){const b=el('button','ob','🏆 Voir les résultats et les statistiques'); b.onclick=()=>showEnd(END_R); Q.appendChild(b);} return;}
   if(!pending||!mine(pending.p)){const p=pending?pending.p:G.players[G.current]; Q.innerHTML=`<div class="qt wait" style="--c:${p.color}">${esc(p.name)} réfléchit…${p.remote?' <small class="onl">en ligne</small>':''}</div>`; return;}
   const {p,q}=pending; const h=el('div','qt',`<span class="dot" style="background:${p.color}"></span> ${esc(p.name)} — <span>${FMT(q.title)}</span>`); Q.appendChild(h);
   let opts=q.options; if(filterTarget) opts=opts.filter(o=>targetKey(o.target)===filterTarget);
@@ -188,10 +188,54 @@ function renderHand(){renderMyHand(); const H=$('#hand'); H.innerHTML=''; const 
   sec.appendChild(tr); H.appendChild(sec);
   const ps=el('div','psec pboardsec'); ps.innerHTML=`<h4>Plateau joueur${p.built.shrine.length?` <small>Sanctuaires : ${p.built.shrine.map(l=>{const f=G.shrineFree(p).find(s=>s.l===l); return 'S'+(l+1)+' ('+f.free+' libre'+(f.free>1?'s':'')+')';}).join(', ')}</small>`:''}</h4>`; ps.appendChild(pboard(p)); H.appendChild(ps);
   }
-function showEnd(r){const M=$('#modal'); M.style.display='flex'; M.innerHTML=`<div class="mbox"><h2>Fin de partie</h2>${r.map((p,i)=>`<div class="rk"><b>${i+1}.</b> <span class="dot" style="background:${p.color}"></span> ${esc(p.name)} — ${p.stars} ${STAR(16)} <small>(${p.starLog.join(', ')||'—'})</small></div>`).join('')}<button class="ob" onclick="location.reload()">Nouvelle partie</button></div>`; endShare();}
+let END_R=null; // classement de fin de partie, pour rouvrir la fenêtre des résultats
+function showEnd(r){END_R=r; const M=$('#modal'); M.style.display='flex'; M.innerHTML=`<div class="mbox endbox"><h2>Fin de partie</h2>${r.map((p,i)=>`<div class="rk"><b>${i+1}.</b> <span class="dot" style="background:${p.color}"></span> ${esc(p.name)} — ${p.stars} ${STAR(16)} <small>(${p.starLog.join(', ')||'—'})</small></div>`).join('')}<div class="endbtns"><button class="ob" id="endtable">🗺️ Voir la table</button> <button class="ob" id="endstat">📊 Statistiques de la partie</button> <button class="ob" id="endnew">Nouvelle partie</button></div><div id="endstats" hidden></div></div>`;
+  $('#endnew').onclick=()=>location.reload();
+  $('#endtable').onclick=()=>{M.style.display='none'; let b=$('#resbtn'); if(!b){b=el('button','ob','🏆'); b.id='resbtn'; b.title='Résultats de la partie'; b.style.padding='4px 9px'; b.onclick=()=>showEnd(END_R); $('#topbtns').appendChild(document.createTextNode(' ')); $('#topbtns').appendChild(b);} render();};
+  $('#endstat').onclick=()=>{const S=$('#endstats'); if(S.hidden){S.innerHTML=gameStatsHTML(r); S.hidden=false; $('#endstat').textContent='📊 Masquer les statistiques';} else {S.hidden=true; $('#endstat').textContent='📊 Statistiques de la partie';}};
+  endShare();}
+// Statistiques de la partie terminée (lues dans l'état du jeu : fonctionne aussi pour un invité en ligne)
+function gameStatsHTML(r){ const ps=r.map(x=>G.players.find(p=>p.name===x.name&&p.color===x.color)||G.players.find(p=>p.name===x.name)).filter(Boolean);
+  const n=f=>ps.map(p=>{try{const v=f(p); return v===undefined||v===null||v===''?'—':v;}catch(e){return '—';}});
+  const typ=(p,t)=>p.tableau.filter(e=>{const c=G.card(e.id); return c&&c.type===t;}).length;
+  const birds=p=>p.tableau.filter(e=>{const c=G.card(e.id); return c&&c.type!=='ally'&&c.type!=='relic';}).length;
+  const A=p=>p.acts||{}; const E=p=>p.eco||{};
+  const settled=p=>Object.values(G.settled||{}).filter(w=>w===p.i).length;
+  const stars=p=>(p.starRounds||[]).map(s=>`${esc(s.why)} <small>(manche ${s.round})</small>`).join('<br>');
+  const rows=[
+    ['Étoiles',n(p=>p.stars)],
+    ['Détail des Étoiles',n(stars)],
+    ['Colonies',n(settled)],
+    ['Objectif personnel',n(p=>p.pobj?`${esc(p.pobj.name)} : ${G.persoValue(p)} / 9`:'')],
+    ['Tours joués',n(p=>A(p).turns)],
+    ['Déplacer la Nuée',n(p=>A(p).move)],
+    ['· dont S\'étendre',n(p=>A(p).expand)],
+    ['· dont Récolter',n(p=>A(p).gather)],
+    ['· dont Construire',n(p=>A(p).build)],
+    ['Jouer des cartes',n(p=>A(p).play)],
+    ['Cartes jouées',n(p=>A(p).cards)],
+    ['Couvée',n(p=>A(p).brood)],
+    ['Capacités Écaille utilisées',n(p=>A(p).ds)],
+    ['Oiseaux en jeu',n(birds)],
+    ['Alliés en jeu',n(p=>typ(p,'ally'))],
+    ['Reliques en jeu',n(p=>typ(p,'relic'))],
+    ['Mouettes (niveaux)',n(p=>p.seagulls.length?p.seagulls.join(', '):'0')],
+    ['Nids',n(p=>p.built.nest.length)],
+    ['Sanctuaires',n(p=>p.built.shrine.length)],
+    ['Ateliers',n(p=>p.built.workshop.length)],
+    ['Runes',n(p=>p.runes.length)],
+    ['Cases du Chemin des Anciens',n(p=>p.eldersTotal||0)],
+    ['Nourriture récoltée',n(p=>E(p).harvest||0)],
+    ['Nourriture gagnée autrement',n(p=>E(p).gain||0)],
+    ['Nourriture dépensée',n(p=>E(p).spent||0)],
+    ['Nourriture restante',n(p=>p.food.worm+p.food.seed+p.food.fruit)],
+    ['Poussins disponibles',n(p=>p.chicks)],
+    ['Œufs',n(p=>p.eggs)],
+    ['Cartes en main',n(p=>p.hand.length)]];
+  return `<div class="estwrap"><div class="estmeta">${G.round} manches · ${G.players.length} joueurs</div><table class="est"><thead><tr><th></th>${ps.map(p=>`<th><span class="dot" style="background:${p.color}"></span> ${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,v])=>`<tr><td>${l}</td>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 function endShare(){ const S=window.BirdsStats, M=$('#modal .mbox'); if(!S||!S.net()||!M) return; const rec=(NET.role==='guest'&&NET.rec)?NET.rec:S.all().slice(-1)[0]; if(!rec||rec.sim) return;
   const owner=NET.isOwner; if(owner) return;
-  const box=el('div','eshare'); const done=S.isSent(rec.id); box.innerHTML=`<button class="ob" ${done?'disabled':''}>📤 ${done?'Stats envoyées':'Envoyer les stats de cette partie'}</button><span></span>`; M.insertBefore(box,M.querySelector('button.ob'));
+  const box=el('div','eshare'); const done=S.isSent(rec.id); box.innerHTML=`<button class="ob" ${done?'disabled':''}>📤 ${done?'Stats envoyées':'Envoyer les stats de cette partie'}</button><span></span>`; M.insertBefore(box,M.querySelector('.endbtns'));
   const b=box.querySelector('button'), msg=box.querySelector('span');
   b.onclick=async()=>{ b.disabled=true; msg.textContent=' Envoi…'; let from=''; try{from=localStorage.getItem('birds_from')||'';}catch(e){} if(!from&&G) from=G.players.filter(p=>mine(p)).map(p=>p.name).join(', ');
     try{ await S.send([rec],from); b.textContent='📤 Stats envoyées'; msg.textContent=' ✓ Merci !'; }catch(e){ b.disabled=false; msg.textContent=' Envoi refusé : votre accès à l\'appli ne le permet pas.'; } };}
@@ -263,7 +307,7 @@ function guestApply(d){ NET.seats=d.seats||[]; NET.status=d.status; NET.seat=NET
       if(lastQid!==pd.qid){filterTarget=null; viewer=NET.seat;} lastQid=pd.qid; pending={p:G.players[NET.seat],q,qid:pd.qid}; }
   else pending=null;
   if(d.status==='over'&&d.rec&&window.BirdsStats){ NET.rec=d.rec; if(!window.BirdsStats.all().some(g=>g.id===d.rec.id)) window.BirdsStats.add(Object.assign({},d.rec,{online:true})); }
-  render(); if(d.status==='over'&&d.ranking&&$('#modal').style.display!=='flex') showEnd(d.ranking);}
+  render(); if(d.status==='over'&&d.ranking&&!END_R) showEnd(d.ranking);}
 // --- salle d'attente
 function setStatus(m){const S=$('#netstatus'); if(S){S.textContent=m; S.hidden=!m;} if(G&&m){io.log('⚠ '+m);}}
 function renderLobby(){const B=$('#lobby'); if(!B) return; $('#cfg').hidden=true; $('#onlpick').hidden=true; $('#modeseg').hidden=true; document.querySelectorAll('#setup .sect').forEach(e=>{ if(!e.closest('#cfg')&&!e.closest('#onljoin')) e.hidden=true;}); $('#onljoin').hidden=true; B.hidden=false; $('#go').hidden=true;
