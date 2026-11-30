@@ -15,6 +15,7 @@ Derniers changements (25 au 26 novembre) :
 
 Reste à faire ou à surveiller :
 
+- Jeu en ligne, mise en place avancée : l'invité ne voyait pas les objectifs proposés au draft (l'hôte envoyait l'indice au lieu de l'objectif). Corrigé le 30 novembre (`PV`/`serQ` dans ui.js).
 - C01 à 3-4 joueurs : seuil corrigé à 3 3 3 3 le 30 novembre (confirmé par l'auteur, l'image était juste).
 - Swans (Mouette) : équilibré avec l'IA simple, mais 59 % ±11 avec la vraie IA sur 80 parties ; à confirmer.
 - L'auteur gagnait trop souvent contre l'IA : attendre son retour sur la nouvelle. Piste suivante : réentraîner `AIV` sur des parties de la nouvelle IA (`outils/vdata.js`, `outils/vfit.js`).

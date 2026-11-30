@@ -206,8 +206,9 @@ document.addEventListener('mousemove',e=>{const Z=$('#zoom'); if(Z.style.display
 // ================= Partie en ligne =================
 const CODE_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function netSnap(){const sn=G.snapshot(); sn.objs=sn.objs.map(o=>Object.assign({},o,{d:o.d.id})); delete sn.redObj; delete sn.redThresholds; delete sn.redClaims; return JSON.stringify(sn);}
-function serQ(q){return {title:q.title,main:!!q.main,cards:!!q.cards,cancel:!!q.cancel,personal:!!q.personal,endTurn:!!q.endTurn,
-  options:q.options.map(o=>({label:o.label||'',card:o.card||null,target:o.target||null,disabled:!!o.disabled,why:o.why||'',h:(o.card&&o.value===o.card)?1:0,pv:q.personal&&o.value?{id:o.value.id,name:o.value.name,tags:o.value.tags,res:G.pres(o.value)}:null}))};}
+const PV=(q,o)=>{const v=q.personal&&(o.pv||o.value); return v&&v.id?{id:v.id,name:v.name,tags:v.tags,res:G.pres(v)}:null;}; // objectif personnel montré à l'invité (en draft, value est un indice : l'objectif est dans pv)
+function serQ(q){return {title:q.title,main:!!q.main,cards:!!q.cards,cancel:!!q.cancel,personal:!!q.personal,adv:!!q.adv,endTurn:!!q.endTurn,
+  options:q.options.map(o=>({label:o.label||'',card:o.card||null,target:o.target||null,disabled:!!o.disabled,why:o.why||'',h:(o.card&&o.value===o.card)?1:0,pv:PV(q,o)}))};}
 function netDoc(){const d={v:1,host:NET.uid,status:NET.status,seats:NET.seats,t:Date.now(),pend:null,ranking:NET.ranking||null,rec:NET.status==='over'&&NET.rec?NET.rec:null};
   if(G){d.state=netSnap(); if(pending&&pending.p.remote) d.pend={seat:pending.p.i,qid:NET.qid,q:serQ(pending.q),undo:hostCanUndo()};}
   return d;}
