@@ -65,7 +65,7 @@ G4:{i:async(g,p)=>g.exchangeFood(p,A(g,p)),b:async(g,p)=>{await g.gainFood(p,'wo
 G5:{i:async(g,p)=>g.moveDS(p,2),b:async(g,p)=>g.placeDSany(p,1)},
 G6:{i:async(g,p)=>g.actionAnyIsland(p,'expand')},
 G7:{i:async(g,p,e)=>g.placeDSthis(p,e,T(g,p,'Guild')),dc:2,d:async(g,p)=>g.gainFood(p,'worm',2)},
-G8:{i:async(g,p,e)=>g.placeDSthis(p,e,A(g,p)),dc:2,d:async(g,p)=>g.actionAnyIsland(p,'expand')},
+G8:{i:async(g,p,e)=>g.placeDSthis(p,e,A(g,p)),dc:3,d:async(g,p)=>g.actionAnyIsland(p,'expand')},
 G9:{b:async(g,p)=>{await g.exchangeFood(p,1); await g.gainFood(p,'worm',A(g,p));}},
 G10:{i:async(g,p,e)=>g.placeDSthis(p,e,T(g,p,'Guild')),dc:0,dok:(g,p)=>p.tableau.some(e=>e.ds>0),d:async(g,p)=>g.moveDS(p,2)},
 G11:{i:async(g,p)=>g.placeDSany(p,A(g,p)),b:async(g,p)=>{if(A(g,p)>0){await g.layEgg(p,1); await g.exchangeFood(p,1);}}},
