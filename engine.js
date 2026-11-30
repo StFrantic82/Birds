@@ -32,7 +32,7 @@ const RED_OBJ=[
   {id:'B06',name:'Feather Sellers',fr:'Cartes avec capacité Écaille',p2:[3,4],p34:[3,4,5,5],m:(g,p)=>p.tableau.filter(e=>g.card(e.id).dragonscale).length},
 ];
 const BLUE_OBJ=[
-  {id:'C01',name:'Keen Builders',fr:'Îles avec au moins 1 de vos bâtiments',p2:[3,4],p34:[4,4,4,4],m:(g,p)=>ISLANDS.filter(i=>g.islandNests(i).some(s=>{const b=g.nestOwner[s.id]; return b&&b.owner===p.i;})).length},
+  {id:'C01',name:'Keen Builders',fr:'Îles avec au moins 1 de vos bâtiments',p2:[3,4],p34:[3,3,3,3],m:(g,p)=>ISLANDS.filter(i=>g.islandNests(i).some(s=>{const b=g.nestOwner[s.id]; return b&&b.owner===p.i;})).length},
   {id:'C02',name:'Fruit Lovers',fr:'Îles avec 1 de vos Poussins dans une région à arbre vert',p2:[4,5],p34:[4,4,4,4],m:(g,p)=>g.islandsWith(p,r=>r.tree.color==='green')},
   {id:'C03',name:'Seeds Lovers',fr:'Îles avec 1 de vos Poussins dans une région à arbre jaune',p2:[4,5],p34:[4,4,4,4],m:(g,p)=>g.islandsWith(p,r=>r.tree.color==='yellow')},
   {id:'C04',name:'Worm Eaters',fr:'Îles avec 1 de vos Poussins dans une région à arbre gris',p2:[5,6],p34:[5,5,5,5],m:(g,p)=>g.islandsWith(p,r=>r.tree.color==='grey')},
