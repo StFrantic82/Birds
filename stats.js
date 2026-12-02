@@ -47,8 +47,37 @@ S.isSent=id=>sentSet().has(id);
 S.send=async(recs,from)=>{ const N=S.net(); if(!N) throw new Error('offline'); let n=0;
   for(const rec of recs){ if(!rec||rec.sim) continue; if(!rec.id){rec.id=newId(); save();} await N.db.doc('sharedstats/'+rec.id).set({from:String(from||'').slice(0,30),t:Date.now(),rec}); n++; markSent([rec.id]); }
   return n; };
-let recv=null;
-S.fetchShared=async()=>{ const N=S.net(); if(!N) return null; const sn=await N.db.collection('sharedstats').limit(1000).get(); recv=sn.docs.map(d=>{const x=d.data()||{}; return Object.assign({},x.rec,{shared:true,from:x.from||''});}).filter(r=>r&&r.players); return recv; };
+let recvDb=null, recv=null;
+// parties reçues par fichier (version GitHub, sans base) : gardées dans ce navigateur
+const RECV='birds_recv_v1';
+function impLoad(){ try{return JSON.parse(localStorage.getItem(RECV)||'[]');}catch(e){return [];} }
+function impSave(a){ try{localStorage.setItem(RECV,JSON.stringify(a)); return true;}catch(e){return false;} }
+function mergeRecv(){ const out=[], seen=new Set(); for(const r of (recvDb||[]).concat(impLoad())){ if(!r||!r.players) continue; const k=r.id||JSON.stringify([r.t,r.n,r.winner]); if(seen.has(k)) continue; seen.add(k); out.push(Object.assign({},r,{shared:true})); } recv=out.length?out:(recvDb?[]:null); return recv; }
+mergeRecv();
+S.fetchShared=async()=>{ const N=S.net(); if(!N) return null; const sn=await N.db.collection('sharedstats').limit(1000).get(); recvDb=sn.docs.map(d=>{const x=d.data()||{}; return Object.assign({},x.rec,{shared:true,from:x.from||''});}).filter(r=>r&&r.players); return mergeRecv(); };
+// partie IA = simulation, ou partie sans aucun joueur humain
+const isAIgame=g=>!!g.sim||!!(g.players&&g.players.length&&g.players.every(p=>p.ai));
+S.humanGames=()=>{ ensureIds(); return load().filter(g=>!isAIgame(g)); };
+S.clearAI=()=>{ const n=load().length; mem=load().filter(g=>!isAIgame(g)); save(); return n-mem.length; };
+S.countAI=()=>load().filter(isAIgame).length;
+// exporter ses parties dans un fichier, à envoyer à l'auteur
+S.exportFile=from=>{ const recs=S.humanGames(); const nm=String(from||'').trim().slice(0,30);
+  const data={app:'birds-stats',v:1,from:nm,t:Date.now(),recs:recs.map(r=>Object.assign({},r,{from:nm}))};
+  const d=new Date(), ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const name='birds-parties'+(nm?'-'+nm.replace(/[^\w\-]+/g,'_'):'')+'-'+ds+'.json';
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  try{const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();}catch(e){}
+  setTimeout(()=>URL.revokeObjectURL(url),60000); markSent(recs.map(r=>r.id)); return {n:recs.length,name}; };
+// importer des fichiers reçus des joueurs (format ci-dessus, ou tableau copié avec « Copier les données »)
+S.importFiles=async files=>{ const cur=impLoad(), have=new Set(cur.map(r=>r.id).filter(Boolean)), own=new Set(load().map(r=>r.id)); let add=0, skip=0, bad=0, who=new Set();
+  for(const f of files){ let j; try{ j=JSON.parse(await f.text()); }catch(e){ bad++; continue; }
+    const recs=Array.isArray(j)?j:(j&&Array.isArray(j.recs)?j.recs:null); if(!recs){ bad++; continue; }
+    const from=(j&&!Array.isArray(j)&&j.from)||'';
+    for(const r0 of recs){ if(!r0||!r0.players||isAIgame(r0)){ skip++; continue; } const r=Object.assign({},r0); if(!r.id) r.id=newId(); if(!r.from) r.from=from;
+      if(have.has(r.id)||own.has(r.id)){ skip++; continue; } have.add(r.id); cur.push(r); add++; if(r.from) who.add(r.from); } }
+  const ok=impSave(cur); mergeRecv(); return {add,skip,bad,ok,who:[...who]}; };
+S.clearImported=()=>{ impSave([]); mergeRecv(); };
+S.countImported=()=>impLoad().length;
 
 // ---------- simulations ----------
 let running=false, stopReq=false;
@@ -268,7 +297,7 @@ function open(){ let M=document.getElementById('stats'); if(!M){ M=document.crea
    <div class="ssim"><b>${L('Simuler des parties entre IA','Simulate AI games')}</b> : <select id="simN"><option>10</option><option selected>20</option><option>50</option><option>100</option><option>300</option></select>
     ${L('parties à','games with')} <select id="simP"><option value="mix">2-4</option><option>2</option><option selected>3</option><option>4</option></select> ${L('joueurs','players')}
     <button id="simGo" class="ob">${L('Lancer','Run')}</button><span id="simMsg"></span>
-    <span class="sright"><button id="sPdf" class="ob ghost">📄 ${L3('Enregistrer en PDF','Save as PDF','Salva in PDF')}</button><button id="sImg" class="ob ghost">🖼 ${L('Enregistrer en image','Save as image')}</button><button id="sExp" class="ob ghost">${L('Copier les données (JSON)','Copy data (JSON)')}</button><button id="sClr" class="ob ghost">${L('Effacer','Clear')}</button></span></div>
+    <span class="sright"><button id="sPdf" class="ob ghost">📄 ${L3('Enregistrer en PDF','Save as PDF','Salva in PDF')}</button><button id="sImg" class="ob ghost">🖼 ${L('Enregistrer en image','Save as image')}</button><button id="sExp" class="ob ghost">${L('Copier les données (JSON)','Copy data (JSON)')}</button><button id="sImp" class="ob ghost">📥 ${L3('Importer des parties reçues','Import received games','Importa partite ricevute')}</button><input id="sImpF" type="file" accept=".json,application/json" multiple hidden><button id="sClrAI" class="ob ghost">🤖 ${L3('Effacer les parties IA','Delete AI games','Cancella le partite IA')}</button><button id="sClr" class="ob ghost">${L('Effacer','Clear')}</button></span></div>
    <p class="snote">${L('Chaque partie terminée sur cet appareil est enregistrée dans ce navigateur. Les simulations utilisent les IA du prototype : elles montrent des tendances, pas le jeu de vrais joueurs.','Every game finished on this device is saved in this browser. Simulations use the prototype AIs: they show trends, not how real players play.')}</p>
    <div id="sshare" class="ssim" hidden></div>
    <div id="strain" class="ssim strain"></div>
@@ -277,6 +306,15 @@ function open(){ let M=document.getElementById('stats'); if(!M){ M=document.crea
   M.querySelector('#simGo').onclick=()=>{ if(running){stopReq=true; return;} const b=M.querySelector('#simGo'); b.textContent=L('Arrêter','Stop');
     simulate(+M.querySelector('#simN').value,M.querySelector('#simP').value,(k,n,done)=>{M.querySelector('#simMsg').textContent=done?` ${L('Terminé','Done')} (${k})`:` ${k} / ${n}…`; if(done){b.textContent=L('Lancer','Run'); render();} else if(k%5===0) render();});};
   M.querySelector('#sClr').onclick=()=>{ const b=M.querySelector('#sClr'); if(b.dataset.c){S.clear(); b.dataset.c=''; b.textContent=L('Effacer','Clear'); render();} else {b.dataset.c='1'; b.textContent=L('Confirmer l\'effacement','Confirm clear');}};
+  M.querySelector('#sClrAI').onclick=()=>{ const b=M.querySelector('#sClrAI'), n=S.countAI(); const msg=M.querySelector('#simMsg');
+    if(!n){ msg.textContent=' '+L3('Aucune partie IA à effacer.','No AI games to delete.','Nessuna partita IA da cancellare.'); return; }
+    if(b.dataset.c){ const k=S.clearAI(); b.dataset.c=''; b.textContent='🤖 '+L3('Effacer les parties IA','Delete AI games','Cancella le partite IA'); msg.textContent=' '+L3(`${k} partie(s) IA effacée(s), parties humaines conservées.`,`${k} AI game(s) deleted, human games kept.`,`${k} partita/e IA cancellata/e, partite umane conservate.`); render(); }
+    else { b.dataset.c='1'; b.textContent='🤖 '+L3(`Confirmer : effacer ${n} partie(s) IA`,`Confirm: delete ${n} AI game(s)`,`Conferma: cancella ${n} partita/e IA`); } };
+  M.querySelector('#sImp').onclick=()=>M.querySelector('#sImpF').click();
+  M.querySelector('#sImpF').onchange=async e=>{ const fs=[...e.target.files]; e.target.value=''; if(!fs.length) return; const msg=M.querySelector('#simMsg');
+    const r=await S.importFiles(fs);
+    msg.textContent=' '+(r.ok?L3(`${r.add} partie(s) importée(s)`,`${r.add} game(s) imported`,`${r.add} partita/e importata/e`)+(r.who.length?` (${r.who.join(', ')})`:'')+(r.skip?L3(`, ${r.skip} déjà présente(s) ou IA`,`, ${r.skip} already there or AI`,`, ${r.skip} già presenti o IA`):'')+(r.bad?L3(`, ${r.bad} fichier(s) illisible(s)`,`, ${r.bad} unreadable file(s)`,`, ${r.bad} file illeggibili`):'')+'. '+L3('Filtre « Reçues des joueurs » ci-dessous.','Use the “Sent by players” filter below.','Filtro «Ricevute dai giocatori» qui sotto.'):L3('Plus de place dans ce navigateur pour les garder.','No room left in this browser to keep them.','Spazio esaurito in questo browser.'));
+    if(r.add){ filt.src='shared'; } render(); shareBar(M); };
   M.querySelector('#sImg').onclick=()=>saveImage(M);
   M.querySelector('#sPdf').onclick=()=>savePdf(M);
   M.querySelector('#sExp').onclick=async()=>{ try{await navigator.clipboard.writeText(JSON.stringify(load())); M.querySelector('#simMsg').textContent=' '+L('Données copiées','Data copied');}catch(e){M.querySelector('#simMsg').textContent=' '+L('Copie impossible ici','Copy not available here');}};
@@ -315,7 +353,7 @@ function startTrain(M){ let w; try{ w=new Worker('train-worker.js'); }catch(e){ 
   w.onerror=e=>{ TR.running=false; TR.msg=L("Erreur pendant l'entraînement.",'Error during training.'); console.warn(e); trainBar(M); };
   w.postMessage({cmd:'train',gens:c.gens,perGen:c.perGen,players:c.players,weights:window.AIW||null,persoSet:window.BirdsPersoSet||'new'});
   trainBar(M); }
-async function shareBar(M){ const B=M.querySelector('#sshare'); const N=S.net(); if(!N){ B.hidden=true; return; }
+async function shareBar(M){ const B=M.querySelector('#sshare'); const N=S.net(); if(!N){ fileShareBar(M,B); return; }
   let owner=false; try{ owner=N.user?await N.user.isOwner():false; }catch(e){}
   if(owner){ B.hidden=false; B.innerHTML=`<b>📥 ${L('Parties envoyées par les joueurs','Games sent by players')}</b> : <span id="srecv">${L('chargement…','loading…')}</span>`;
     try{ const r=await S.fetchShared(); const who=new Set(r.map(x=>x.from).filter(Boolean)); M.querySelector('#srecv').textContent=r.length?`${r.length} ${L('partie(s)','game(s)')}${who.size?` — ${[...who].join(', ')}`:''}. ${L('Filtre « Reçues des joueurs » ci-dessous.','Use the “Sent by players” filter below.')}`:L('aucune pour l\'instant.','none yet.'); render(); }
@@ -328,6 +366,14 @@ async function shareBar(M){ const B=M.querySelector('#sshare'); const N=S.net();
     msg.textContent=' '+L('Envoi…','Sending…');
     try{ const n=await S.send(S.unsent(),inp.value.trim()); msg.textContent=' ✓ '+L3(`${n} partie(s) envoyée(s). Merci !`,`${n} game(s) sent. Thank you!`,`${n} partita/e inviata/e. Grazie!`); b.textContent=L('Tout est envoyé','All sent'); }
     catch(e){ console.warn(e); b.disabled=false; msg.textContent=' '+L('Envoi refusé : votre accès à l\'appli ne le permet pas. Utilisez « Copier les données (JSON) ».','Sending refused: your access to the app does not allow it. Use “Copy data (JSON)”.'); } };}
+// sans base (version GitHub) : le joueur exporte un fichier et l'envoie à l'auteur, qui l'importe
+function fileShareBar(M,B){ const h=S.humanGames(), ni=S.countImported(); let nm=''; try{nm=localStorage.getItem('birds_from')||'';}catch(e){}
+  B.hidden=false; B.innerHTML=`<b>📤 ${L('Envoyer mes parties à l\'auteur','Send my games to the author')}</b> : <input id="sfrom" class="sfrom" maxlength="30" placeholder="${L('Votre nom','Your name')}"> <button id="sexpf" class="ob" ${h.length?'':'disabled'}>📁 ${h.length?L3(`Exporter ${h.length} partie(s) dans un fichier`,`Export ${h.length} game(s) to a file`,`Esporta ${h.length} partita/e in un file`):L3('Aucune partie à exporter','No games to export','Nessuna partita da esportare')}</button><span id="ssmsg"></span>
+    <div class="snote">${L3('Puis envoyez ce fichier à l\'auteur (mail, messagerie…). Il l\'importera avec « Importer des parties reçues ».','Then send this file to the author (email, messaging…). They will import it with “Import received games”.','Poi invia questo file all\'autore (email, messaggi…). Lo importerà con «Importa partite ricevute».')}${ni?` · ${L3(`${ni} partie(s) reçue(s) importée(s) ici`,`${ni} received game(s) imported here`,`${ni} partita/e ricevuta/e importata/e qui`)} <button id="sclrimp" class="ob ghost">${L3('Retirer les parties importées','Remove imported games','Rimuovi le partite importate')}</button>`:''}</div>`;
+  const inp=M.querySelector('#sfrom'); inp.value=nm;
+  M.querySelector('#sexpf').onclick=()=>{ try{localStorage.setItem('birds_from',inp.value.trim());}catch(e){} const r=S.exportFile(inp.value.trim());
+    M.querySelector('#ssmsg').textContent=' ✓ '+L3(`Fichier ${r.name} (${r.n} partie(s)). Envoyez-le à l'auteur. Merci !`,`File ${r.name} (${r.n} game(s)). Send it to the author. Thank you!`,`File ${r.name} (${r.n} partita/e). Invialo all'autore. Grazie!`); };
+  const c=M.querySelector('#sclrimp'); if(c) c.onclick=()=>{ if(c.dataset.c){ S.clearImported(); if(filt.src==='shared') filt.src='all'; render(); fileShareBar(M,B); } else { c.dataset.c='1'; c.textContent=L3('Confirmer le retrait','Confirm removal','Conferma la rimozione'); } }; }
 const capScale=el=>Math.max(0.3,Math.min(2,30000/Math.max(1,el.scrollHeight),Math.sqrt(1.6e8/Math.max(1,el.scrollWidth*el.scrollHeight))));
 function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc);});}
 async function saveImage(M){const msg=M.querySelector('#simMsg'); msg.textContent=' '+L('Création de l\'image…','Creating image…');

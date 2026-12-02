@@ -15,6 +15,7 @@ Derniers changements (25 au 26 novembre) :
 
 Reste à faire ou à surveiller :
 
+- Statistiques (2 décembre) : sur GitHub Pages (pas de base), « Envoyer mes parties à l'auteur » exporte un fichier `birds-parties-<nom>-<date>.json` (parties humaines seulement) que le joueur envoie à l'auteur ; l'auteur l'importe avec « 📥 Importer des parties reçues » (doublons ignorés, gardées dans le navigateur sous `birds_recv_v1`, filtre « Reçues des joueurs », bouton pour les retirer). Accepte aussi un tableau copié avec « Copier les données (JSON) ». Bouton « 🤖 Effacer les parties IA » : supprime les simulations et les parties sans humain, garde les parties humaines.
 - Caravan Leader (G8) : la capacité Écaille coûte maintenant 3 Écailles (au lieu de 2) ; nouvelle image de carte (30 novembre).
 - Fin de partie (30 novembre) : la fenêtre des résultats propose « Voir la table » (ferme la fenêtre ; bouton 🏆 en haut et bouton dans le cadre d'action pour la rouvrir) et « Statistiques de la partie » (tableau par joueur : Étoiles avec la manche, Colonies, objectif perso, actions, cartes en jeu, bâtiments, Runes, Anciens, nourriture… ; `gameStatsHTML` dans ui.js, lu dans l'état du jeu donc aussi pour un invité en ligne). Traduit EN / IT.
 - Chameleon (A1) : la capacité à 5 Écailles fait rejouer un tour complet (et non plus une action au choix), puis la carte est sacrifiée (`p.extraTurn`, `extraTurnNow` dans engine.js, aussi dans les simulations de l'IA). Corrigé le 30 novembre.
