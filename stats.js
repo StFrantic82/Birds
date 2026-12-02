@@ -20,7 +20,7 @@ const IT={'Cartes jouées':'Carte giocate','Mouettes':'Gabbiani','Niveau total d
  'Chaque partie terminée sur cet appareil est enregistrée dans ce navigateur. Les simulations utilisent les IA du prototype : elles montrent des tendances, pas le jeu de vrais joueurs.':'Ogni partita terminata su questo dispositivo viene salvata in questo browser. Le simulazioni usano le IA del prototipo: mostrano tendenze, non il gioco di giocatori reali.',
  'Arrêter':'Ferma','Terminé':'Finito',"Confirmer l'effacement":'Conferma la cancellazione','Données copiées':'Dati copiati','Copie impossible ici':'Copia impossibile qui',
  'Parties envoyées par les joueurs':'Partite inviate dai giocatori','chargement…':'caricamento…','partie(s)':'partita/e','Filtre « Reçues des joueurs » ci-dessous.':'Filtro «Ricevute dai giocatori» qui sotto.',
- "aucune pour l'instant.":'ancora nessuna.',"impossible de les lire pour l'instant.":'impossibile leggerle per ora.',"Envoyer mes parties à l'auteur":"Invia le mie partite all'autore",'Votre nom':'Il tuo nome','Tout est envoyé':'Tutto inviato','Envoi…':'Invio…',
+ "aucune pour l'instant.":'ancora nessuna.',"impossible de les lire pour l'instant.":'impossibile leggerle per ora.',"Envoyer mes parties à l'éditeur":"Invia le mie partite all'editore",'Votre nom':'Il tuo nome','Tout est envoyé':'Tutto inviato','Envoi…':'Invio…',
  "Envoi refusé : votre accès à l'appli ne le permet pas. Utilisez « Copier les données (JSON) ».":"Invio rifiutato: il tuo accesso all'app non lo permette. Usa «Copia i dati (JSON)».",
  "Création de l'image…":"Creazione dell'immagine…",'Image des statistiques':'Immagine delle statistiche',"si le téléchargement n'a pas démarré : clic droit sur l'image › « Enregistrer l'image sous… »":"se il download non è partito: clic destro sull'immagine › «Salva immagine con nome…»",
  'Image prête':'Immagine pronta',"Impossible de créer l'image ici":"Impossibile creare l'immagine qui",
@@ -36,7 +36,7 @@ function save(){ try{localStorage.setItem(KEY,JSON.stringify(mem.slice(-MAX)));}
 const newId=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const S={add(rec){ if(!rec.id) rec.id=newId(); load().push(rec); if(mem.length>MAX) mem=mem.slice(-MAX); if(!S.batch) save();}, all:()=>load(), clear(){mem=[]; save();}};
 window.BirdsStats=S;
-// ---------- partage : envoyer ses parties à l'auteur (base de l'artefact) ----------
+// ---------- partage : envoyer ses parties à l'éditeur (base de l'artefact) ----------
 const SENT='birds_sent_v1';
 function sentSet(){ try{return new Set(JSON.parse(localStorage.getItem(SENT)||'[]'));}catch(e){return new Set();} }
 function markSent(ids){ const s=sentSet(); ids.forEach(i=>s.add(i)); try{localStorage.setItem(SENT,JSON.stringify([...s].slice(-20000)));}catch(e){} }
@@ -60,7 +60,7 @@ const isAIgame=g=>!!g.sim||!!(g.players&&g.players.length&&g.players.every(p=>p.
 S.humanGames=()=>{ ensureIds(); return load().filter(g=>!isAIgame(g)); };
 S.clearAI=()=>{ const n=load().length; mem=load().filter(g=>!isAIgame(g)); save(); return n-mem.length; };
 S.countAI=()=>load().filter(isAIgame).length;
-// exporter ses parties dans un fichier, à envoyer à l'auteur
+// exporter ses parties dans un fichier, à envoyer à l'éditeur
 S.exportFile=from=>{ const recs=S.humanGames(); const nm=String(from||'').trim().slice(0,30);
   const data={app:'birds-stats',v:1,from:nm,t:Date.now(),recs:recs.map(r=>Object.assign({},r,{from:nm}))};
   const d=new Date(), ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -360,19 +360,19 @@ async function shareBar(M){ const B=M.querySelector('#sshare'); const N=S.net();
     catch(e){ M.querySelector('#srecv').textContent=L('impossible de les lire pour l\'instant.','could not be read right now.'); }
     return; }
   const u=S.unsent(); let nm=''; try{nm=localStorage.getItem('birds_from')||'';}catch(e){}
-  B.hidden=false; B.innerHTML=`<b>📤 ${L('Envoyer mes parties à l\'auteur','Send my games to the author')}</b> : <input id="sfrom" class="sfrom" maxlength="30" placeholder="${L('Votre nom','Your name')}"> <button id="ssend" class="ob" ${u.length?'':'disabled'}>${u.length?L3(`Envoyer ${u.length} partie(s)`,`Send ${u.length} game(s)`,`Invia ${u.length} partita/e`):L('Tout est envoyé','All sent')}</button><span id="ssmsg"></span>`;
+  B.hidden=false; B.innerHTML=`<b>📤 ${L('Envoyer mes parties à l\'éditeur','Send my games to the publisher')}</b> : <input id="sfrom" class="sfrom" maxlength="30" placeholder="${L('Votre nom','Your name')}"> <button id="ssend" class="ob" ${u.length?'':'disabled'}>${u.length?L3(`Envoyer ${u.length} partie(s)`,`Send ${u.length} game(s)`,`Invia ${u.length} partita/e`):L('Tout est envoyé','All sent')}</button><span id="ssmsg"></span>`;
   const inp=M.querySelector('#sfrom'); inp.value=nm;
   M.querySelector('#ssend').onclick=async()=>{ const b=M.querySelector('#ssend'), msg=M.querySelector('#ssmsg'); b.disabled=true; try{localStorage.setItem('birds_from',inp.value.trim());}catch(e){}
     msg.textContent=' '+L('Envoi…','Sending…');
     try{ const n=await S.send(S.unsent(),inp.value.trim()); msg.textContent=' ✓ '+L3(`${n} partie(s) envoyée(s). Merci !`,`${n} game(s) sent. Thank you!`,`${n} partita/e inviata/e. Grazie!`); b.textContent=L('Tout est envoyé','All sent'); }
     catch(e){ console.warn(e); b.disabled=false; msg.textContent=' '+L('Envoi refusé : votre accès à l\'appli ne le permet pas. Utilisez « Copier les données (JSON) ».','Sending refused: your access to the app does not allow it. Use “Copy data (JSON)”.'); } };}
-// sans base (version GitHub) : le joueur exporte un fichier et l'envoie à l'auteur, qui l'importe
+// sans base (version GitHub) : le joueur exporte un fichier et l'envoie à l'éditeur, qui l'importe
 function fileShareBar(M,B){ const h=S.humanGames(), ni=S.countImported(); let nm=''; try{nm=localStorage.getItem('birds_from')||'';}catch(e){}
-  B.hidden=false; B.innerHTML=`<b>📤 ${L('Envoyer mes parties à l\'auteur','Send my games to the author')}</b> : <input id="sfrom" class="sfrom" maxlength="30" placeholder="${L('Votre nom','Your name')}"> <button id="sexpf" class="ob" ${h.length?'':'disabled'}>📁 ${h.length?L3(`Exporter ${h.length} partie(s) dans un fichier`,`Export ${h.length} game(s) to a file`,`Esporta ${h.length} partita/e in un file`):L3('Aucune partie à exporter','No games to export','Nessuna partita da esportare')}</button><span id="ssmsg"></span>
-    <div class="snote">${L3('Puis envoyez ce fichier à l\'auteur (mail, messagerie…). Il l\'importera avec « Importer des parties reçues ».','Then send this file to the author (email, messaging…). They will import it with “Import received games”.','Poi invia questo file all\'autore (email, messaggi…). Lo importerà con «Importa partite ricevute».')}${ni?` · ${L3(`${ni} partie(s) reçue(s) importée(s) ici`,`${ni} received game(s) imported here`,`${ni} partita/e ricevuta/e importata/e qui`)} <button id="sclrimp" class="ob ghost">${L3('Retirer les parties importées','Remove imported games','Rimuovi le partite importate')}</button>`:''}</div>`;
+  B.hidden=false; B.innerHTML=`<b>📤 ${L('Envoyer mes parties à l\'éditeur','Send my games to the publisher')}</b> : <input id="sfrom" class="sfrom" maxlength="30" placeholder="${L('Votre nom','Your name')}"> <button id="sexpf" class="ob" ${h.length?'':'disabled'}>📁 ${h.length?L3(`Exporter ${h.length} partie(s) dans un fichier`,`Export ${h.length} game(s) to a file`,`Esporta ${h.length} partita/e in un file`):L3('Aucune partie à exporter','No games to export','Nessuna partita da esportare')}</button><span id="ssmsg"></span>
+    <div class="snote">${L3('Puis envoyez ce fichier à l\'éditeur (mail, messagerie…). Il l\'importera avec « Importer des parties reçues ».','Then send this file to the publisher (email, messaging…). They will import it with “Import received games”.','Poi invia questo file all\'editore (email, messaggi…). Lo importerà con «Importa partite ricevute».')}${ni?` · ${L3(`${ni} partie(s) reçue(s) importée(s) ici`,`${ni} received game(s) imported here`,`${ni} partita/e ricevuta/e importata/e qui`)} <button id="sclrimp" class="ob ghost">${L3('Retirer les parties importées','Remove imported games','Rimuovi le partite importate')}</button>`:''}</div>`;
   const inp=M.querySelector('#sfrom'); inp.value=nm;
   M.querySelector('#sexpf').onclick=()=>{ try{localStorage.setItem('birds_from',inp.value.trim());}catch(e){} const r=S.exportFile(inp.value.trim());
-    M.querySelector('#ssmsg').textContent=' ✓ '+L3(`Fichier ${r.name} (${r.n} partie(s)). Envoyez-le à l'auteur. Merci !`,`File ${r.name} (${r.n} game(s)). Send it to the author. Thank you!`,`File ${r.name} (${r.n} partita/e). Invialo all'autore. Grazie!`); };
+    M.querySelector('#ssmsg').textContent=' ✓ '+L3(`Fichier ${r.name} (${r.n} partie(s)). Envoyez-le à l'éditeur. Merci !`,`File ${r.name} (${r.n} game(s)). Send it to the publisher. Thank you!`,`File ${r.name} (${r.n} partita/e). Invialo all'editore. Grazie!`); };
   const c=M.querySelector('#sclrimp'); if(c) c.onclick=()=>{ if(c.dataset.c){ S.clearImported(); if(filt.src==='shared') filt.src='all'; render(); fileShareBar(M,B); } else { c.dataset.c='1'; c.textContent=L3('Confirmer le retrait','Confirm removal','Conferma la rimozione'); } }; }
 const capScale=el=>Math.max(0.3,Math.min(2,30000/Math.max(1,el.scrollHeight),Math.sqrt(1.6e8/Math.max(1,el.scrollWidth*el.scrollHeight))));
 function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc);});}
