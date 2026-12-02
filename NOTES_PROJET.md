@@ -15,6 +15,7 @@ Derniers changements (25 au 26 novembre) :
 
 Reste à faire ou à surveiller :
 
+- Accueil (2 décembre) : choix de langue discret FR / EN / IT en haut à droite (`.langbar`, même principe que Magister), Tutoriel et Statistiques côte à côte sous « Lancer la partie », haut de la carte plus coupé sur petit écran (`justify-content:safe center`).
 - Statistiques (2 décembre) : sur GitHub Pages (pas de base), « Envoyer mes parties à l'auteur » exporte un fichier `birds-parties-<nom>-<date>.json` (parties humaines seulement) que le joueur envoie à l'auteur ; l'auteur l'importe avec « 📥 Importer des parties reçues » (doublons ignorés, gardées dans le navigateur sous `birds_recv_v1`, filtre « Reçues des joueurs », bouton pour les retirer). Accepte aussi un tableau copié avec « Copier les données (JSON) ». Bouton « 🤖 Effacer les parties IA » : supprime les simulations et les parties sans humain, garde les parties humaines.
 - Caravan Leader (G8) : la capacité Écaille coûte maintenant 3 Écailles (au lieu de 2) ; nouvelle image de carte (30 novembre).
 - Fin de partie (30 novembre) : la fenêtre des résultats propose « Voir la table » (ferme la fenêtre ; bouton 🏆 en haut et bouton dans le cadre d'action pour la rouvrir) et « Statistiques de la partie » (tableau par joueur : Étoiles avec la manche, Colonies, objectif perso, actions, cartes en jeu, bâtiments, Runes, Anciens, nourriture… ; `gameStatsHTML` dans ui.js, lu dans l'état du jeu donc aussi pour un invité en ligne). Traduit EN / IT.
