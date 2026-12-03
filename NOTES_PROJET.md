@@ -22,7 +22,7 @@ Reste à faire ou à surveiller :
 - Chameleon (A1) : la capacité à 5 Écailles fait rejouer un tour complet (et non plus une action au choix), puis la carte est sacrifiée (`p.extraTurn`, `extraTurnNow` dans engine.js, aussi dans les simulations de l'IA). Corrigé le 30 novembre.
 - Jeu en ligne, mise en place avancée : l'invité ne voyait pas les objectifs proposés au draft (l'hôte envoyait l'indice au lieu de l'objectif). Corrigé le 30 novembre (`PV`/`serQ` dans ui.js).
 - C01 à 3-4 joueurs : seuil corrigé à 3 3 3 3 le 30 novembre (confirmé par l'auteur, l'image était juste).
-- Swans (Mouette) : équilibré avec l'IA simple, mais 59 % ±11 avec la vraie IA sur 80 parties ; à confirmer.
+- Équilibre des 10 objectifs personnels « Recommandés » (3 décembre, objectifs attribués au hasard, `col.js` option `forceAll`) : IA simple, tous entre 49,3 et 51,5 % à 2 joueurs (12 235 parties, ±2), entre 30 et 36 % à 3 joueurs (4 000, ±2,7) et 23 à 27 % à 4 joueurs (3 000, ±2,5), sans objectif fort ou faible d'un nombre de joueurs à l'autre. Vraie IA à 2 (248 parties, ±13) : 31 à 64 %, Swans 49 % (le 59 % d'avant était du hasard), Falcons le plus bas (31 % ±13, écart d'étoiles −0,75) : à surveiller, pas assez de parties pour conclure.
 - L'auteur gagnait trop souvent contre l'IA : attendre son retour sur la nouvelle. Piste suivante : réentraîner `AIV` sur des parties de la nouvelle IA (`outils/vdata.js`, `outils/vfit.js`).
 - Les mesures fines d'équilibrage (écarts de 1 point) ne sont possibles qu'avec l'IA simple (`NOLA=1`), 60 000 parties en 3 minutes ; la vraie IA demande environ 6 s par partie à 2 joueurs.
 
