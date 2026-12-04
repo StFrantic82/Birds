@@ -369,3 +369,12 @@ const LG=window.I18N?I18N.lang:'fr', EN=LG==='en', IT=LG==='it'; const L3=(fr,en
   if(window.I18N) I18N.start();}
 window.addEventListener('DOMContentLoaded',setup);
 })();
+
+// Règles PDF : sur claude.ai, l'artefact ne peut pas télécharger par un simple lien ; on passe par la capacité « downloads ».
+// Ailleurs (GitHub Pages, fichier local), le lien normal suffit.
+(()=>{ const a=document.getElementById('rulesbtn'); if(!a) return;
+  a.addEventListener('click',async e=>{ const C=window.claude; if(!C||typeof C.use!=='function') return; e.preventDefault();
+    let dl=null; try{ dl=await C.use('downloads'); }catch(x){}
+    if(!dl){ window.open(a.href,'_blank'); return; }
+    try{ const b=await (await fetch(a.href)).blob(); await dl.save({filename:'Birds_Rules_EN.pdf',data:b}); }
+    catch(err){ if(!err||err.code!=='declined') window.open(a.href,'_blank'); } }); })();
