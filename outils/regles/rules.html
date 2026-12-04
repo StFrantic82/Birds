@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Birds – Rules</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm 15mm}
+:root{--ink:#3b3024;--soft:#6b5a43;--teal:#1f7a7a;--teal2:#e3f1ef;--sand:#f6ecd8;--line:#d9c49c;--red:#b4432f;--blue:#2f6fa8}
+*{box-sizing:border-box}
+body{margin:0;font:10pt/1.45 "DejaVu Sans",sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:Lora,serif;color:var(--teal);margin:0}
+h2{font-size:19pt;border-bottom:2px solid var(--line);padding-bottom:3px;margin:0 0 10px;break-after:avoid}
+h3{font-size:12.5pt;margin:12px 0 4px;break-after:avoid;display:flex;align-items:center;gap:6px}
+p{margin:0 0 7px}
+ol,ul{margin:0 0 8px;padding-left:20px}li{margin:0 0 3px}
+b{color:#2c241a}
+.ic{height:1.35em;vertical-align:-0.3em;margin:0 1px}
+.ic.big{height:1.9em;vertical-align:-0.55em}
+.page{break-before:page}
+.box{background:var(--sand);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;break-inside:avoid}
+.note{background:var(--teal2);border-left:4px solid var(--teal);border-radius:6px;padding:7px 11px;margin:8px 0;break-inside:avoid}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.k{display:inline-block;background:var(--teal);color:#fff;font-weight:700;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:9pt;margin-right:4px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;break-inside:avoid;font-size:9.4pt}
+th,td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+th{background:var(--sand);font-family:Lora,serif;color:var(--teal)}
+/* couverture */
+.cover{height:262mm;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#fffaf0,#f1e2c2);border-radius:14px;padding:16mm 12mm 10mm}
+.cover h1{font-size:64pt;letter-spacing:.02em;color:var(--teal);line-height:1}
+.cover .by{font:italic 13pt Lora,serif;color:var(--soft);margin:6px 0 2px}
+.cover .meta{font-size:11pt;color:var(--soft);margin-bottom:12px}
+.fan{position:relative;height:72mm;width:150mm;margin:4mm 0 8mm}
+.fan img{position:absolute;width:40mm;border-radius:6px;box-shadow:0 3px 10px #0005;top:6mm}
+.cover .board{width:150mm;border-radius:10px;box-shadow:0 4px 16px #0004}
+.cover .intro{max-width:150mm;text-align:left;margin-top:9mm;font-size:10.5pt}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.cards figure{margin:0;text-align:center;font-size:8.8pt;color:var(--soft);break-inside:avoid}
+.cards img{width:100%;max-width:42mm;border-radius:6px;box-shadow:0 2px 6px #0003}
+.tiles img{max-width:46mm!important}
+figcaption{margin-top:4px}
+.comp{columns:3;column-gap:14px}.comp div{break-inside:avoid;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.comp img{height:20px}
+.opt{border:2px solid var(--teal);border-radius:10px;padding:8px 11px;background:#fff}
+.opt h3{margin-top:0}
+.pay td:first-child{white-space:nowrap;font-weight:700}
+.end{font-size:9pt;color:var(--soft);text-align:center;margin-top:14px}
+</style></head><body>
+
+<!-- 1. Couverture -->
+<section class="cover">
+  <h1>Birds</h1>
+  <div class="by">Renato Ciervo &amp; Andrea Robbiani</div>
+  <div class="meta">2–4 players · 14+ · 25 min per player</div>
+  <div class="fan">
+    <img src="img/G8.jpg" style="left:2mm;transform:rotate(-14deg)">
+    <img src="img/B5.jpg" style="left:28mm;transform:rotate(-7deg);top:2mm">
+    <img src="img/Y14.jpg" style="left:55mm;top:0">
+    <img src="img/OB7.jpg" style="left:82mm;transform:rotate(7deg);top:2mm">
+    <img src="img/A21.jpg" style="left:108mm;transform:rotate(14deg)">
+  </div>
+  <img class="board" src="img/board34p.jpg">
+  <div class="intro">
+    <p><i>Birds is a game about expanding your presence across a chain of islands, gathering food, building your colony and attracting birds, relics and allies to your flock. During the game, you will constantly balance three objectives:</i></p>
+    <ul>
+      <li><b>Expanding your territory</b> to access more Terrains and building opportunities.</li>
+      <li><b>Developing your engine</b> through cards, buildings and Brood bonuses.</li>
+      <li><b>Earning Stars</b> <img class="ic" src="img/star.png">, which are the victory points and the game's end condition. The first player to reach 6 Stars triggers the end of the game!</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Matériel et mise en place -->
+<section class="page">
+<h2>Components</h2>
+<h3>General components</h3>
+<div class="comp">
+<div>1 double-sided main board (2 players / 3–4 players)</div>
+<div>4 player boards</div>
+<div>160 cards (Birds ×80, Relics ×48, Allies ×32)</div>
+<div><img src="img/seagull.png">18 double-sided Seagull cards (12× Level 1+2, 6× Level 3+4)</div>
+<div><img src="img/amulet.png">20 Rune tokens</div>
+<div>10 Personal Objective cards</div>
+<div>12 Common Objective tiles (blue ×6, red ×6)</div>
+<div>4 Starting Island tiles</div>
+<div>30 Terrains (Rocks ×14, Fields ×8, Forest ×8)</div>
+<div><img src="img/star.png">28 Star markers</div>
+<div><img src="img/scale.png">30 Dragonscale tokens</div>
+<div><img src="img/worm.png"><img src="img/seed.png"><img src="img/fruit.png">50 Food tokens (Worms ×22, Seeds ×14, Fruit ×14)</div>
+<div>2 double-sided Player's aid tiles</div>
+<div>1 iconography sheet · 1 rulebook</div>
+</div>
+<h3>Player components (in each color)</h3>
+<p><img class="ic" src="img/flock_k.png"> 1 Flock marker · <img class="ic" src="img/nest_k.png"> 3 Nests · <img class="ic" src="img/shrine_k.png"> 4 Shrines · <img class="ic" src="img/workshop_k.png"> 4 Workshops · <img class="ic" src="img/chick_k.png"> 25 Chicks · <img class="ic" src="img/elders.png"> 1 Elders path marker</p>
+<img src="img/pboard.png" style="width:75%;display:block;margin-left:auto;margin-right:auto;border-radius:8px;box-shadow:0 2px 8px #0003;margin-top:4px">
+<p style="font-size:8.8pt;color:var(--soft);text-align:center;margin-top:3px">Player board: buildings, Nests, Chick area, Rune slots and Brood bonuses.</p>
+
+<h2 style="margin-top:12px">General setup</h2>
+<ol>
+<li>Place the main board at the center of the table, on the side that corresponds to the number of players.</li>
+<li>Form a deck with the <b>Bird</b>, <b>Relic</b> and <b>Ally</b> cards all together. Shuffle it and place it face down next to the main board. Reveal the top 6 cards and place them face up on the 6 corresponding slots of the main board, between the islands.</li>
+<li>Form a deck with the Seagull cards <img class="ic" src="img/seagull.png"> and place it next to the main board, with their “1” side visible.</li>
+<li>Take the 30 Terrains and place them next to the main board. Take 4 Rocks, 1 Fields and 1 Forest: place them on the slot (with a “!” icon) of each island's starting region that corresponds to the Terrain type.</li>
+<li>Form a supply with the Food tokens <img class="ic" src="img/worm.png"><img class="ic" src="img/seed.png"><img class="ic" src="img/fruit.png"> at the top right of the main board.</li>
+<li>Do the same with the Dragonscale tokens <img class="ic" src="img/scale.png">.</li>
+<li>Place 1 Star <img class="ic" src="img/star.png"> on each Flock slot (one next to each of the 6 islands).</li>
+<li><b>A.</b> Randomly select a red Objective tile and place it at the top right of the main board, on the side that corresponds to the number of players. Place on it a number of Stars equal to the number of players.<br>
+<b>B.</b> Randomly select a blue Objective tile and place it below the red Objective, on the side that corresponds to the number of players. Place on it a number of Stars equal to the number of players.<br>
+<b>C.</b> Set the 10 Personal Objectives aside for now.</li>
+<li>Place the remaining Stars in their dedicated area at the middle right of the main board.</li>
+</ol>
+</section>
+
+<section>
+<h2 style="margin-top:14px">Players setup</h2>
+<ol>
+<li>Determine a 1st player the way you prefer. Then, give a player board to each player.</li>
+<li>Each player chooses a color and takes all the wooden pieces of this color:
+ <ul>
+ <li>They place their 11 Buildings (3 Nests <img class="ic" src="img/nest_k.png">, 4 Shrines <img class="ic" src="img/shrine_k.png"> and 4 Workshops <img class="ic" src="img/workshop_k.png">) on the corresponding slots of their player board. The top left Nest is considered already built, so place your 3 Nest markers on the other 3 slots.</li>
+ <li>They place their 25 Chicks <img class="ic" src="img/chick_k.png"> next to their player board: this is their supply. Chicks in your supply are limited.</li>
+ <li>They place their Flock marker <img class="ic" src="img/flock_k.png"> on the Flock slot of the island indicated on their player board, then place a Chick from their supply on a Chick slot of this island's starting region.</li>
+ <li>They place their Elders marker <img class="ic" src="img/elders.png"> on the starting space of the Elders path, at the center of the main board.</li>
+ </ul></li>
+<li><b>A.</b> Deal each player 5 cards from the deck and 2 Personal Objectives, kept secret for now. Each player selects one Personal Objective and discards the other. All players reveal their Objective simultaneously and place it on its dedicated slot, at the top of their player board.<br>
+<b>B.</b> Each player takes from their supply the number of Chicks indicated at the bottom of their Personal Objective and places them in the Chick area of their player board. Then, they do the same with the number of Eggs <img class="ic" src="img/egg_k.png"> and place them in their top left Nest.<br>
+<b>C.</b> Each player gains the starting resources of their Personal Objective, then tucks it below their player board, hiding the bottom area that shows the starting resources.</li>
+</ol>
+<div class="box">
+<b>Starting resources</b><br>
+<b>Food</b> (Worms, Seeds, Fruit): place them next to your player board.<br>
+<b>Seagull</b>: take the top Seagull card (they are all identical) and place it on its “1” side next to your player board.<br>
+<b>Elders path</b>: your Elders marker progresses 1 space on the Elders path.<br>
+<b>Rune</b>: place it on the Rune slot of your choice. Should you choose the topmost one, you must spend 1 Seed or 1 Fruit to do so, as usual.
+</div>
+<div class="note"><b>2-player games only:</b> place a Chick of a 3rd color on a Chick slot in the <i>Mountain</i> and <i>Meadow</i> starting regions.</div>
+
+<h3>Advanced setup</h3>
+<p>When players become more familiar with the game, they can resolve step 3 of the players setup this way:</p>
+<p><b>A.</b> Deal each player 8 cards from the deck.<br>
+<b>B.</b> Reveal a number of Personal Objectives equal to the number of players +1 and place them next to the main board.<br>
+<b>C.</b> Starting with the player on the right of the 1st player and proceeding counterclockwise, each player selects a Personal Objective, gains its starting resources and tucks it below their player board. The remaining Objective returns to the box.<br>
+<b>D.</b> Each player keeps 4 cards from their hand and discards the other 4.</p>
+
+<h2 style="margin-top:14px">Main concepts</h2>
+<h3>Islands and Regions</h3>
+<p>The board is divided into six islands <img class="ic big" src="img/isl_meadow.png"><img class="ic big" src="img/isl_jungle.png"><img class="ic big" src="img/isl_marsh.png"><img class="ic big" src="img/isl_desert.png"><img class="ic big" src="img/isl_tundra.png"><img class="ic big" src="img/isl_mountain.png">. Each island contains several regions connected to one another. Regions contain Terrain slots, Chick slots and Building slots. Terrains represent the food available on the island. Building slots allow players to construct Nests, Shrines and Workshops. To expand your presence on an island and to gather resources, you place Chicks in the regions.</p>
+<h3><img class="ic big" src="img/flock_k.png"> Your Flock</h3>
+<p>Your Flock marker indicates your current location on the main board. Most actions depend on the island where your Flock is located. When you move your Flock (always clockwise), you draw a card adjacent to its position, reach a new island and access new opportunities.</p>
+</section>
+
+<section>
+<h3><img class="ic big" src="img/worm.png"><img class="ic big" src="img/seed.png"><img class="ic big" src="img/fruit.png"> Terrains and Food</h3>
+<p>Terrains are placed on the main board when performing the <b>Expand</b> <img class="ic" src="img/act_expand.png"> action. <b>Rocks</b> produce <b>worms</b>, <b>Fields</b> produce <b>seeds</b> and <b>Forests</b> produce <b>fruit</b> when performing the <b>Gather</b> <img class="ic" src="img/act_gather.png"> action. Food is spent for the <b>Play Cards</b> and <b>Build</b> actions. As islands become more developed, they contain more Terrains, allowing players to gain more food when they Gather. Food is not limited: if you run out of a food type, use any replacement.</p>
+
+<h3><img class="ic big" src="img/chick_k.png"><img class="ic big" src="img/egg_k.png"> Chicks, Eggs and Supply</h3>
+<p>Your Flock is represented by Chicks, which can be in three places:</p>
+<ul>
+<li><b>Your supply:</b> Chicks beside your player board. They can be gained during the game and become Eggs or Chicks, depending on where they are placed on your player board.</li>
+<li><b>Your Chick area:</b> your active workforce. Chicks there are required for the <b>Expand</b>, <b>Gather</b> and <b>Build</b> actions.</li>
+<li><b>Your Nests:</b> Chicks in a Nest are called Eggs. Eggs are inactive until they grow (most of the time during a Brood action) and move to your Chick area.</li>
+</ul>
+
+<h3>Buildings</h3>
+<ul>
+<li><img class="ic" src="img/nest_k.png"> <b>Nests</b> increase your capacity to store Eggs and allow you to lay more Eggs. Each Nest holds up to 2 Eggs (3 with the matching Rune): Eggs laid beyond your capacity are lost.</li>
+<li><img class="ic" src="img/shrine_k.png"> <b>Shrines</b> allow you to play and store Relic cards.</li>
+<li><img class="ic" src="img/workshop_k.png"> <b>Workshops</b> strengthen your Brood <img class="ic" src="img/act_brood.png"> action.</li>
+</ul>
+<p>Building placement matters: Chicks (whoever their owner) adjacent to a construction slot reduce the building's cost and can give passive bonuses to their owners.</p>
+
+<h3>Cards</h3>
+<ul>
+<li><b>Birds</b> are the main engine-building cards. They provide Instant effects, Brood bonuses and Dragonscale abilities, and require food (worms, seeds or fruit) to be played.</li>
+<li><b>Relics</b> are useful objects collected by your birds. They do not require food but must be stored in Shrines. They mainly give special passive abilities that may contradict the rules, and new ways to earn Stars.</li>
+<li><b>Allies</b> are special animal companions. Instead of paying a cost, you must satisfy their requirements. They often provide Instant and Brood effects.</li>
+</ul>
+
+<h3><img class="ic big" src="img/act_brood.png"> Brood</h3>
+<p>The Brood action represents the growth of your colony. When you Brood, all your Eggs grow into Chicks and you resolve all your Brood bonuses. Throughout the game, Birds and Workshops increase your Brood bonuses.</p>
+
+<h3>Presence and Settlements</h3>
+<p>Each island rewards players who establish a significant presence: the first player to reach <b>6 presence</b> on an island claims the Star of that island and establishes their Settlement! Chicks have a presence value of 1, Buildings a presence value of 2.</p>
+
+<h3><img class="ic big" src="img/elders.png"> The Elders Path</h3>
+<p>Several effects make you progress on the Elders Path: move your Elders marker to the next space (a circle). When your marker passes over a bonus, gain it immediately. The path is a continuous track: after a full lap, your marker keeps progressing and you receive its bonuses again. It represents the prestige your Flock earns toward the Elders of your native island.</p>
+
+<h3><img class="ic big" src="img/star.png"> Goal of the game: Stars!</h3>
+<p>Stars are victory points. You earn them from your Personal Objective, Settlements, Common Objectives, the Elders Path and some Relic cards. When a player has earned 6 Stars, the end of the game is triggered. The player with the most Stars wins.</p>
+<div class="box">
+<b>Personal Objective:</b> it shows 2 tags. You gain 1 Star as soon as the total number of these 2 tags among your cards in play reaches <b>5</b>, and a 2nd Star when it reaches <b>9</b> (wild tags count).<br>
+<b>Common Objectives:</b> each tile shows thresholds at its bottom, covered by Stars. As soon as you reach the next available threshold, take its Star. Thresholds are claimed in order, and each player can gain at most 1 Star per tile.
+</div>
+<p style="font-size:9pt;color:var(--soft)">In the rare case you run out of Stars, use any replacement.</p>
+</section>
+
+<section class="page">
+<h2>Card anatomy</h2>
+<div class="cards">
+<figure><img src="img/G8.jpg"><figcaption><b>Bird</b> — cost (top left), name, food it accepts, effects (⚡ Instant, ◈ Dragonscale, ↻ Brood), tag and type &amp; cost reminder.</figcaption></figure>
+<figure><img src="img/OR6.jpg"><figcaption><b>Relic</b> — size in a Shrine (top left), effects, tag and type &amp; capacity reminder.</figcaption></figure>
+<figure><img src="img/A3.jpg"><figcaption><b>Ally</b> — requirements (top left), effects and type reminder.</figcaption></figure>
+<figure><img src="img/perso_A02.jpg"><figcaption><b>Personal Objective</b> — its 2 tags and the starting resources (bottom).</figcaption></figure>
+<figure class="tiles"><img src="img/obj_B03.jpg"><figcaption><b>Red Objective tile</b> — related to your cards.</figcaption></figure>
+<figure class="tiles"><img src="img/obj_C02.jpg"><figcaption><b>Blue Objective tile</b> — related to your presence on the board.</figcaption></figure>
+</div>
+
+<h2 style="margin-top:14px">How to play</h2>
+<p>On your turn, choose one of these two options:</p>
+<div class="two">
+<div class="opt"><h3><img class="ic big" src="img/flock_k.png"> Move your Flock</h3><p>then perform an <b>Expand</b> <img class="ic" src="img/act_expand.png">, <b>Gather</b> <img class="ic" src="img/act_gather.png"> or <b>Build</b> <img class="ic" src="img/act_build.png"> action.</p></div>
+<div class="opt"><h3>Do not move your Flock</h3><p>then perform a <b>Play Cards</b> <img class="ic" src="img/act_play.png"> or <b>Brood</b> <img class="ic" src="img/act_brood.png"> action.</p></div>
+</div>
+<h3>Move your Flock</h3>
+<p>You may move your Flock only if there is at least 1 Chick in your Chick area. Then perform these steps in order:</p>
+<ol>
+<li>Choose one of the 2 cards adjacent to the island where your Flock is located and add it to your hand.</li>
+<li>Move your Flock up to X islands clockwise, where X is the cost of the card you just took (top left).</li>
+<li>Perform an <b>Expand</b>, <b>Gather</b> or <b>Build</b> action on the island where your Flock is located.</li>
+<li>Reveal a new card from the deck and place it face up on the slot where you took the card in step 1.</li>
+</ol>
+<div class="note"><b>Important:</b> in the very rare case where an island is full (no available Chick slot and Building slot), skip this island while moving your Flock.</div>
+<h3>Do not move your Flock</h3>
+<p>You may choose not to move your Flock, even with Chicks in your Chick area. Then perform a <b>Play Cards</b> or <b>Brood</b> action.</p>
+</section>
+
+<section>
+<h2 style="margin-top:14px">Actions</h2>
+<h3><img class="ic big" src="img/act_expand.png"> Expand</h3>
+<p>Choose a region adjacent to a region with a Terrain, on the island where your Flock is located. Place a Chick from your Chick area on a Chick slot of this region and take from the supply the Terrain that corresponds to the Terrain slot of this region: gain the bonus of the Terrain slot and cover it with the Terrain.</p>
+<h3><img class="ic big" src="img/act_gather.png"> Gather</h3>
+<p>Choose a region with a Terrain on the island where your Flock is located. Place a Chick from your Chick area on an available Chick slot of this region and gain <b>2 food</b> of its Terrain <b>+ 1 food</b> for each other Terrain on this island. Rocks produce worms <img class="ic" src="img/worm.png">, Fields produce seeds <img class="ic" src="img/seed.png"> and Forests produce fruit <img class="ic" src="img/fruit.png">.</p>
+<h3><img class="ic big" src="img/act_build.png"> Build</h3>
+<ol>
+<li>Choose a building slot adjacent to a Terrain on the island where your Flock is located.</li>
+<li>Choose any building on your player board and spend the food and Chicks it requires. For each Chick (whoever controls it) adjacent to the chosen slot, reduce the Chick cost by 1, with a minimum of 1. Place your Building on the slot and resolve its immediate ability, if any.</li>
+<li>Passive bonus: each opponent gains, for each of their Chicks adjacent to the slot, a bonus depending on the Building type:
+<ul><li><img class="ic" src="img/nest_k.png"> Nest: draw 1 card.</li>
+<li><img class="ic" src="img/shrine_k.png"> Shrine: progress 1 space on the Elders path (several players: in clockwise order, starting from the active player).</li>
+<li><img class="ic" src="img/workshop_k.png"> Workshop: gain 1 worm.</li></ul></li>
+</ol>
+<p>Building costs and abilities are detailed in the Appendix.</p>
+
+<h3><img class="ic big" src="img/act_play.png"> Play Cards</h3>
+<p>Play 1 or 2 cards from your hand. Each card type is played differently:</p>
+<p><b>Birds:</b> spend food equal to their cost. Depending on the Bird's color, not all food types fit and food does not always have the same value:</p>
+<table class="pay">
+<tr><td><img class="ic" src="img/tag_Academy.png"> Blue birds</td><td>Any food (worms, seeds, fruit), each worth 1.</td></tr>
+<tr><td><img class="ic" src="img/tag_Guild.png"> Green birds</td><td>Worms (worth 1) and fruit (worth 2) only. If you overpay (e.g. 2 fruit for a cost 3 Bird), you get nothing back.</td></tr>
+<tr><td><img class="ic" src="img/tag_Circle.png"> Purple birds</td><td>Worms and cards discarded from your hand, each worth 1.</td></tr>
+<tr><td><img class="ic" src="img/tag_Legion.png"> Red birds</td><td>Worms only, each worth 1.</td></tr>
+<tr><td><img class="ic" src="img/tag_Court.png"> Yellow birds</td><td>Worms (worth 1) and seeds (worth 2) only. If you overpay (e.g. 2 seeds for a cost 3 Bird), you get nothing back.</td></tr>
+</table>
+<p><b>Relics:</b> they cost no food but take up space in your Shrines equal to their cost. Tuck the Relic at the bottom of your player board, under a built Shrine slot (no wooden piece left on it, because you built it or removed it). The total cost of the Relics under a Shrine cannot exceed its capacity.</p>
+<p><b>Allies:</b> they cost no food but have a number of requirements equal to their cost. To play an Ally, you must fulfill all its requirements.</p>
+</section>
+
+<section>
+<h3><img class="ic big" src="img/act_brood.png"> Brood</h3>
+<ol>
+<li><b>Grow:</b> move all the Eggs from your Nests to your Chick area.</li>
+<li><b>Resolve your Brood bonuses</b> in any order. At the start of the game, your player board shows 2 Brood bonuses:
+<ul>
+<li>Each of your Nests lets you lay 1 Egg (at the start, you only have your starting Nest): take a Chick from your supply and place it in a Nest. It is an Egg until it grows and moves to your Chick area.</li>
+<li>Workshop area: you may discard 1 card from your hand to progress 1 space on the Elders path. Each Workshop you build adds its bonus to this discard (you do not discard more cards).</li>
+</ul>
+Bird and Ally cards can also give Brood bonuses (Relics do not): tap each card when you resolve its bonus.</li>
+<li><b>Hand limit:</b> if you have more than 6 cards in hand, discard down to 6.</li>
+</ol>
+<p>At the end of your Brood, untap all your cards.</p>
+
+<h3><img class="ic big" src="img/scale.png"> Dragonscale ability</h3>
+<p>At any time during your turn, whatever action you are performing, you may trigger <b>one</b> Dragonscale ability per turn from one of your cards, by discarding the indicated Dragonscales from it.</p>
+
+<div class="box" style="margin-top:12px">
+<h3 style="margin-top:0">Presence and Settlements</h3>
+<p>When a player is the first to reach 6 presence on an island, they establish a Settlement there and claim the Star of that island. Then, the player with the 2nd most presence on this island draws 2 cards. If several players are tied for 2nd, each of them draws 1 card.</p>
+</div>
+
+<h2 style="margin-top:14px">End of the game</h2>
+<p>When a player has gained at least 6 Stars, the end of the game is triggered: finish the current round so that each player has played the same number of turns. If the last player in turn order triggers the end, the game ends at the end of their turn.</p>
+<p>The player with the most Stars wins. In case of a tie, the tied player with the most Chicks in their Chick area wins. If still tied, the tied player with the most Eggs in their Nests wins. If still tied, the tied players share the victory.</p>
+</section>
+
+<section class="page">
+<h2>Appendix</h2>
+<h3>1. Buildings</h3>
+<table>
+<tr><th>Building</th><th>Cost</th><th>Effect</th></tr>
+<tr><td><img class="ic" src="img/nest_k.png"> Nest 1</td><td>3 Chicks + 1 seed</td><td>Immediate: lay 1 Egg.</td></tr>
+<tr><td><img class="ic" src="img/nest_k.png"> Nest 2</td><td>3 Chicks + 2 seeds</td><td>Immediate: gain 1 Rune.</td></tr>
+<tr><td><img class="ic" src="img/nest_k.png"> Nest 3</td><td>3 Chicks + 3 seeds</td><td>Immediate: remove from your player board the cheapest building of any type (trigger its immediate effect, if any).</td></tr>
+<tr><td><img class="ic" src="img/shrine_k.png"> Shrine 1 / 2 / 3 / 4</td><td>2 / 3 / 4 / 5 Chicks + 2 worms</td><td>Relic capacity 2 / 3 / 4 / 5.</td></tr>
+<tr><td><img class="ic" src="img/workshop_k.png"> Workshop 1</td><td>3 Chicks</td><td>Brood: draw 1 card.</td></tr>
+<tr><td><img class="ic" src="img/workshop_k.png"> Workshop 2</td><td>3 Chicks + 1 fruit</td><td>Brood: place 1 Dragonscale on a card that can hold Dragonscales.</td></tr>
+<tr><td><img class="ic" src="img/workshop_k.png"> Workshop 3</td><td>3 Chicks + 2 fruit</td><td>Brood: progress 1 space on the Elders path.</td></tr>
+<tr><td><img class="ic" src="img/workshop_k.png"> Workshop 4</td><td>3 Chicks + 3 fruit</td><td>Brood: place a Chick from your supply on an available Ruin slot in a region with a Terrain.</td></tr>
+</table>
+<p style="font-size:9pt;color:var(--soft)">Buildings can be built in any order.</p>
+
+<h3><img class="ic big" src="img/amulet.png"> 2. Rune slots (from top to bottom)</h3>
+<ol>
+<li>As an additional cost to place your Rune here, spend 1 seed or 1 fruit: from now on, you control an extra tag of any type at any moment during your turn.</li>
+<li>Your Flock may move 1 additional island.</li>
+<li>When you Brood, you may trigger the effect of one of your built Workshops again.</li>
+<li>Your Nests have +1 capacity.</li>
+<li>Your Shrines have +1 capacity.</li>
+</ol>
+
+<h3>3. Objective tiles</h3>
+<div class="two">
+<div><b style="color:var(--red)">Red Objectives</b> (your cards; for the cost objectives, a Seagull counts as a card of cost equal to its level)
+<ul><li>Cards of cost 1 and 2.</li><li>Cards of cost 3.</li><li>Cards of cost 4 and 5.</li><li>Relic cards.</li><li>Eggs in your Nests.</li><li>Cards with a Dragonscale ability.</li></ul></div>
+<div><b style="color:var(--blue)">Blue Objectives</b> (your presence; Chicks on Ruins count)
+<ul><li>Islands where you built at least 1 Building.</li><li>Islands with at least 1 of your Chicks in a Forest region.</li><li>Islands with at least 1 of your Chicks in a Fields region.</li><li>Islands with at least 1 of your Chicks in a Rocks region.</li><li>Islands where you have at least 2 Chicks.</li><li>Islands with at least 1 of your Chicks in a region with a Ruin.</li></ul></div>
+</div>
+</section>
+
+<section>
+<h3>4. Card effects</h3>
+<ul>
+<li><b>“If X ⇒ Y”:</b> if you have what is on the left (e.g. 1 tag of each type), gain what is on the right (e.g. 2 Eggs).</li>
+<li><b>“X × Y”:</b> gain what is on the left (e.g. progress 1 space on the Elders path) as many times as what is on the right (e.g. your number of Nests).</li>
+<li><b>“You may spend X to gain Y”:</b> spend what is on the left (e.g. discard 1 card) to gain what is on the right (e.g. gain or flip a Seagull), only once.</li>
+<li><b>Sacrifice:</b> destroy one of your cards in play (a Seagull counts). <b>Discard:</b> from your hand.</li>
+<li><b>Search the next X cards:</b> look at the next X cards of the deck, keep 1 and discard the others.</li>
+</ul>
+
+<h3><img class="ic big" src="img/seagull.png"> 5. Seagulls</h3>
+<p>Gaining a Seagull: take a new Seagull on its level 1 side, or upgrade one of your Seagulls by 1 level. A Seagull counts as a Bird of cost equal to its level.</p>
+<table>
+<tr><th>Level</th><th>Effect</th></tr>
+<tr><td>1</td><td>Brood bonus: lay 1 Egg.</td></tr>
+<tr><td>2</td><td>As level 1, and progress 1 space on the Elders path.</td></tr>
+<tr><td>3</td><td>As level 2, and it gives you 1 wild tag.</td></tr>
+<tr><td>4</td><td>As level 3. When your Seagull reaches level 4 (once only), remove from your player board the cheapest building of the type of your choice.</td></tr>
+</table>
+
+<h3><img class="ic big" src="img/elders.png"> 6. Elders path bonuses</h3>
+<table>
+<tr><th>Space</th><th>Bonus</th></tr>
+<tr><td>3</td><td>1 food of your choice.</td></tr>
+<tr><td>5</td><td>Gain or upgrade a Seagull.</td></tr>
+<tr><td>7</td><td>1 Rune.</td></tr>
+<tr><td>9</td><td>1 Chick or up to 2 Dragonscales.</td></tr>
+<tr><td>12</td><td>1 Star.</td></tr>
+</table>
+<p class="end">Birds — Renato Ciervo &amp; Andrea Robbiani · Print &amp; Play rules</p>
+</section>
+</body></html>
