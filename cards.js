@@ -54,7 +54,7 @@ Y10:{i:async(g,p)=>{if(p.built.shrine.length>=1) await freeBird4(g,p);}},
 Y11:{i:async(g,p)=>g.playOne(p,{title:'Ambassador : jouer 1 carte de votre main'}),b:async(g,p)=>g.elders(p,1)},
 Y12:{i:async(g,p)=>g.elders(p,2),b:async(g,p)=>g.layEgg(p,1)},
 Y13:{b:async(g,p)=>g.elders(p,g.birds4(p))},
-Y14:{i:async(g,p)=>{if(g.birds3(p)>=1) await freeBird4(g,p);},b:async(g,p)=>g.layEgg(p,1)},
+Y14:{i:async(g,p)=>{if(g.birds3(p)>=1) await g.playOne(p,{free:true,filter:c=>c.type==='bird',title:'Jouer 1 Oiseau gratuitement'});},b:async(g,p)=>g.layEgg(p,1)},
 Y15:{i:async(g,p)=>{if(await g.discardCards(p,2,'Royal Architect : défausser 2 cartes pour construire gratuitement votre Sanctuaire le moins cher ici ?',0.8)) await g.buildFreeHere(p,'shrine');}},
 Y16:{i:async(g,p,e)=>g.placeDSthis(p,e,g.birds3(p)),dc:3,d:async(g,p)=>g.buildFreeHere(p,'shrine')},
 // ---- The Guild (vert)
