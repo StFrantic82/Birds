@@ -4,7 +4,7 @@ const T=(g,p,f)=>g.tags(p)[f]+g.wild(p); // les tags joker (Mouettes niv. 3+, Ru
 const N=(g,p)=>p.nests; // Nids construits (dont le Nid de départ)
 const A=(g,p)=>g.allyCount(p);
 const R=(g,p)=>g.relicCount(p);
-const freeBird4=(g,p)=>g.playOne(p,{free:true,filter:c=>c.cost>=4,title:'Jouer gratuitement un Oiseau de coût 4+'});
+const freeBird4=(g,p)=>g.playOne(p,{free:true,filter:c=>c.type==='bird'&&c.cost>=4,title:'Jouer gratuitement un Oiseau de coût 4+'}); // Oiseaux seulement (pas de Relique ni d'Allié)
 const FX={
 // ---- The Academy (bleu)
 B1:{i:async(g,p)=>{if(g.hasEachTag(p)) await g.layEgg(p,2);}},
@@ -77,7 +77,7 @@ G16:{i:async(g,p,e)=>g.placeDSthis(p,e,g.birds3(p)),dc:1,d:async(g,p)=>g.exchang
 // ---- The Circle (violet)
 P1:{i:async(g,p)=>{if(g.hasEachTag(p)) await g.actionAnyIsland(p,'gather');}},
 P2:{i:async(g,p)=>{if(g.hasEachTag(p)) await g.ruinChick(p,1);}},
-P3:{i:async(g,p)=>{if(await g.sacrifice(p,'Ritualist : sacrifier 1 carte pour jouer 1 Oiseau gratuitement ?',0.6)) await g.playOne(p,{free:true,title:'Jouer 1 Oiseau gratuitement'});}},
+P3:{i:async(g,p)=>{if(await g.sacrifice(p,'Ritualist : sacrifier 1 carte pour jouer 1 Oiseau gratuitement ?',0.6)) await g.playOne(p,{free:true,filter:c=>c.type==='bird',title:'Jouer 1 Oiseau gratuitement'});}},
 P4:{i:async(g,p)=>{if(await g.sacrifice(p,'Relic Hunter : sacrifier 1 carte pour gagner une Rune ?',0.3)) await g.rune(p);},b:async(g,p)=>g.layEgg(p,1)},
 P5:{i:async(g,p,e)=>g.placeDSthis(p,e,g.birds4(p)),dc:2,d:async(g,p)=>g.ruinChick(p,1)},
 P6:{i:async(g,p)=>{if(await g.sacrifice(p,'Scavenger : sacrifier 1 carte pour récolter sur n\'importe quelle île ?',0.4)) await g.actionAnyIsland(p,'gather');}},
