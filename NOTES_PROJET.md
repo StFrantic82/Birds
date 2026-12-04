@@ -55,7 +55,7 @@ Outils (dossier `outils/`, à lancer avec node depuis ce dossier) : `bench.js` +
 
 ## Vocabulaire (FR / EN / IT)
 
-**Nuée / Flock / Stormo** (ancien nom FR : Vol), Couvée / Brood, S'étendre / Expand, Récolter / Gather, Construire / Build, Nid / Nest, Sanctuaire / Shrine (ancien nom : House), Atelier / Workshop (ancien nom : Outpost), Chemin des Anciens / Elders' Path, **Rune / Amulet** (jetons, ancien nom : Rune), **Relique / Relic** (cartes rangées dans les Sanctuaires), Écaille de dragon / Dragonscale, Colonie / **Settlement**, Ruine = Lac (Lake), Discover = Expand.
+**Nuée / Flock / Stormo** (ancien nom FR : Vol), Couvée / Brood, S'étendre / Expand, Récolter / Gather, Construire / Build, Nid / Nest, Sanctuaire / Shrine (ancien nom : House), Atelier / Workshop (ancien nom : Outpost), Chemin des Anciens / Elders' Path, **Rune / Amulet** (jetons, ancien nom : Rune), **Relique / Relic** (cartes rangées dans les Sanctuaires), Écaille de dragon / Dragonscale, Colonie / **Settlement**, Ruine = Ruin (ancien nom : Lake), Discover = Expand.
 Italien : Poussin / Pulcino, Œuf / Uovo, Nid / Nido, Sanctuaire / Santuario, Atelier / Laboratorio, Chemin des Anciens / Sentiero degli Antichi, Couvée / Covata, Mouette / Gabbiano, Écaille / Scaglia, Colonie / Colonia.
 
 ## Règles validées avec l'autrice
