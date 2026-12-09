@@ -82,7 +82,7 @@ const RELICS=[
  RELIC('OP4','Shadow Cloak',2,T('Circle'),0,'∞ Quand vous gagnez une Étoile : 1 nourriture au choix.'),
  RELIC('OP5','Sacrificial Dagger',2,T('Circle'),0,'⚡ Sacrifier 1 carte. ∞ Quand vous sacrifiez : résoudre son effet ⚡.'),
  RELIC('OP6','Hidden Sanctuary',4,T('Circle'),0,'∞ 4 Runes = 1 Étoile.'),
- RELIC('OP7','Black Codex',3,T('Circle'),0,'⚡ Sacrifier 1 carte. ∞ Défausser 4 cartes du même tag : 1 Étoile (une fois).'),
+ RELIC('OP7','Black Codex',3,T('Circle'),0,'⚡ Sacrifier 1 carte. ∞ À tout moment de votre tour : défausser de votre main 4 cartes du même tag pour 1 Étoile (une fois).'),
  RELIC('OP8','Soul Reliquary',2,T('Circle'),0,'⚡ Sacrifier 1 carte. ∞ Quand vous sacrifiez une carte (pas une Mouette), reprenez-la en main.'),
  RELIC('OR1','Signal Horn',1,T('Legion'),0,'⚡ Déclencher un Atelier. ∞ Construire un Atelier déclenche son effet.'),
  RELIC('OR2','Recruitment Banner',2,T('Legion'),0,'∞ Quand vous gagnez une Étoile : 1 Poussin.'),
