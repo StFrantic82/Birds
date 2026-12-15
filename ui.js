@@ -10,6 +10,7 @@ const TREEC={grey:'#7d7d7d',yellow:'#e8b923',green:'#3d9a3d'};
 const BON_FR={rune:'Rune',reveal3:'Révéler 3',reveal2:'Révéler 2',seagull:'Mouette',worm:'1 ver',chick:'1 Poussin',dragonscale:'1 Écaille',elders:'Anciens +1',grow:'Éclore 1 Œuf',draw:'Piocher 1',seedOrFruit:'Graine ou fruit',buildAny:'Construire (toute île)',gatherAny:'Récolter (toute île)',expandAny:'S\'étendre (toute île)',ruinChick:'Poussin sur Ruine',brood:'Couvée',play1:'Jouer 1 carte',removeCheapest:'Retirer bâtiment'};
 let persoSet='new'; try{persoSet=localStorage.getItem('birds_pset')||'new';}catch(e){} window.BirdsPersoSet=persoSet;
 let advSetup='std'; try{advSetup=localStorage.getItem('birds_adv')||'std';}catch(e){}
+const IMGV='20261215'; // à changer quand une image du plateau change (évite l'ancienne image en cache)
 let G=null, pending=null, aiSpeed=0, viewer=0, filterTarget=null, lastHuman=null;
 // Partie en ligne : role 'host' (fait tourner le moteur) ou 'guest' (affiche l'état reçu et envoie ses choix)
 const NET={role:null,db:null,user:null,uid:null,code:null,seat:-1,seats:[],gref:null,qid:0,status:'lobby',ranking:null,writing:false,dirty:false,timer:null,lastAct:{},unsub:[],canWrite:null};
@@ -60,7 +61,7 @@ function answer(v){ if(NET.role==='guest'){ netAct(v===null||v===undefined?{c:1}
 function start(opts,before){ opts.persoSet=opts.persoSet||persoSet; if(opts.advanced===undefined) opts.advanced=advSetup==='adv'; $('#setup').style.display='none'; $('#game').style.display='flex'; $('#log').innerHTML='';
   G=new BG.Game(opts,io); io.aiDelay=aiSpeed;
   io.lookahead=Object.assign({yield:true},BG.AI_LA); // IA : anticipation par simulations de toutes les décisions du tour + fonction de valeur apprise
-  $('#boardimg').src=G.boardKey==='p2'?'board2p.jpg':'board34p.jpg'; if(before) before(G);
+  $('#boardimg').src=G.boardKey==='p2'?'board2p.jpg?v='+IMGV:'board34p.jpg?v='+IMGV; if(before) before(G);
   viewer=G.players.findIndex(p=>mine(p)); if(viewer<0) viewer=0; lastHuman=null; render(); G.run();}
 
 function targetKey(t){return t?`${t.kind}:${t.rid??''}:${t.sid??''}:${t.k??''}`:'';}
@@ -72,15 +73,16 @@ function renderBoard(){const L=$('#overlay'); L.innerHTML=''; const add=(x,y,cls
     r.slots.forEach((s,k)=>{const o=G.slots[r.id][k]; if(o!==null){const d=wt(add(s.x,s.y,'chick'),pc(o)); d.style.setProperty('--c',pc(o)); d.style.setProperty('--ico',IC('chick',pc(o)));}});
     r.ruins.forEach((s,k)=>{const o=G.ruins[r.id][k]; if(o!==null){const d=wt(add(s.x,s.y,'chick ruin'),pc(o)); d.style.setProperty('--c',pc(o)); d.style.setProperty('--ico',IC('chick',pc(o)));}});});
   G.B.nests.forEach(s=>{const b=G.nestOwner[s.id]; if(b) {const d=add(s.x,s.y,'bld wood','',BG.BUILD_FR[b.type]); wt(d,pc(b.owner)); d.style.setProperty('--c',pc(b.owner)); d.style.setProperty('--ico',IC(b.type,pc(b.owner)));}});
+  const SO=G.B.settleOff||[2.35,-3.3]; // position de l'Étoile de Colonie par rapport à la Nuée (propre à chaque plateau)
   G.B.flock.forEach((f,k)=>{const isl=BG.ISLANDS[k]; const st=G.settled[isl];
-    if(st===undefined) add(f.x+2.35,f.y-3.3,'settle',STAR(26),`Étoile de Colonie (${BG.ISL_FR[isl]}) : 6 de présence`); else add(f.x+2.35,f.y-3.3,'settle taken',STAR(26),`Colonie de ${G.players[st].name}`).style.setProperty('--c',G.players[st].color);
+    if(st===undefined) add(f.x+SO[0],f.y+SO[1],'settle',STAR(26),`Étoile de Colonie (${BG.ISL_FR[isl]}) : 6 de présence`); else add(f.x+SO[0],f.y+SO[1],'settle taken',STAR(26),`Colonie de ${G.players[st].name}`).style.setProperty('--c',G.players[st].color);
     const here=G.players.filter(p=>p.flock===k); here.forEach((p,j)=>{{const d=wt(add(f.x-1.6+j*1.6,f.y+(j%2?0.9:-0.9),'flock wood','',`Nuée de ${p.name}`),p.color); d.style.setProperty('--c',p.color); d.style.setProperty('--ico',IC('flock',p.color));}});
     const pres=G.players.map(p=>G.presence(isl,p.i)); const d=add(f.x,f.y+4.3,'pres',pres.map((v,i)=>`<i style="background:${G.players[i].color}${G.players[i].color==='#ffffff'?';color:#222;border-color:#999':''}">${v}</i>`).join('')); d.title='Présence (6 = Colonie)';});
   G.B.cards.forEach((c,k)=>{const id=G.row[k]; if(!id) return; const d=add(c.x,c.y,'rowcard',cardHTML(id,'mini'));});
   {const cur=G.players[G.current]; let reach=null;
     if(pending&&mine(pending.p)){const fl=pending.q.options.filter(o=>o.target&&o.target.kind==='flock'&&pending.q.title.startsWith('Où va')); if(fl.length) reach=new Set(fl.map(o=>o.target.k));}
     if(!reach&&cur&&mine(cur)&&!G.over){reach=new Set(); G.adjacentRowSlots(cur.flock).filter(k=>G.row[k]).forEach(k=>G.moveDests(cur,G.card(G.row[k]).cost).forEach(d=>reach.add(d)));}
-    if(reach){const SH=window.SHADES[G.boardKey]; BG.ISLANDS.forEach((isl,k)=>{ if(reach.has(k)) return; const r=SH[isl]; const d=el('div','shade'); d.style.cssText=`left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%;background-image:url(icons/shade_${G.boardKey}_${isl}.png)`; d.title=`${BG.ISL_FR[isl]} : hors de portée de votre Nuée ce tour-ci`; L.prepend(d);});}}
+    if(reach){const SH=window.SHADES[G.boardKey]; BG.ISLANDS.forEach((isl,k)=>{ if(reach.has(k)) return; const r=SH[isl]; const d=el('div','shade'); d.style.cssText=`left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%;background-image:url(icons/shade_${G.boardKey}_${isl}.png?v=${IMGV})`; d.title=`${BG.ISL_FR[isl]} : hors de portée de votre Nuée ce tour-ci`; L.prepend(d);});}}
   if(G.B.parch){const P=G.B.parch; G.objs.forEach(O=>{const k=O.color==='red'?'red':'blue'; const t=P[k].tile;
       const d=add(t.x,t.y,'objtile',`<img src="obj/${O.d.id}_${G.boardKey==='p2'?'2':'34'}.jpg">`,`${O.d.name} : ${O.d.fr}`); d.style.width=P.tileW+'%';
       P[k].stars.forEach((s,i)=>{ if(i>=O.th.length) return; if(i<O.claims.length){const q=G.players[O.claims[i]]; const x=add(s.x,s.y,'settle taken','',`Étoile prise par ${q.name}`); x.style.setProperty('--c',q.color);} else add(s.x,s.y,'pstar',STAR(30),`Seuil ${O.th[i]}`);});});}
@@ -299,7 +301,7 @@ function guestApply(d){ NET.seats=d.seats||[]; NET.status=d.status; NET.seat=NET
   if(d.status==='lobby'||!d.state){ renderLobby(); return; }
   if(NET.seat<0){ setStatus('Vous n\'avez pas de place dans cette partie.'); return; }
   if(!G){ $('#setup').style.display='none'; $('#game').style.display='flex';
-    G=new BG.Game({players:NET.seats.map(x=>({name:x.name,ai:x.kind==='ai',color:x.color}))},io); $('#boardimg').src=G.boardKey==='p2'?'board2p.jpg':'board34p.jpg'; viewer=NET.seat; }
+    G=new BG.Game({players:NET.seats.map(x=>({name:x.name,ai:x.kind==='ai',color:x.color}))},io); $('#boardimg').src=G.boardKey==='p2'?'board2p.jpg?v='+IMGV:'board34p.jpg?v='+IMGV; viewer=NET.seat; }
   const sn=JSON.parse(d.state); const OBJ=[...BG.RED_OBJ,...BG.BLUE_OBJ]; sn.objs.forEach(o=>{o.d=OBJ.find(x=>x.id===o.d)||o.d;});
   G.restore(sn); G.redObj=G.objs[0].d; G.redThresholds=G.objs[0].th; G.redClaims=G.objs[0].claims;
   const L=$('#log'); L.innerHTML=''; (G.logs||[]).forEach(m=>io.log(m));
