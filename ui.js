@@ -8,7 +8,7 @@ const FAMI={Academy:'♫',Legion:'⚑',Court:'♛',Guild:'❦',Circle:'☾'};
 const PAY={blue:'n\'importe quelle nourriture',red:'vers uniquement',yellow:'vers (1) + graines (2)',green:'vers (1) + fruits (2)',purple:'vers + cartes défaussées'};
 const TREEC={grey:'#7d7d7d',yellow:'#e8b923',green:'#3d9a3d'};
 const BON_FR={rune:'Rune',reveal3:'Révéler 3',reveal2:'Révéler 2',seagull:'Mouette',worm:'1 ver',chick:'1 Poussin',dragonscale:'1 Écaille',elders:'Anciens +1',grow:'Éclore 1 Œuf',draw:'Piocher 1',seedOrFruit:'Graine ou fruit',buildAny:'Construire (toute île)',gatherAny:'Récolter (toute île)',expandAny:'S\'étendre (toute île)',ruinChick:'Poussin sur Ruine',brood:'Couvée',play1:'Jouer 1 carte',removeCheapest:'Retirer bâtiment'};
-let persoSet='new'; try{persoSet=localStorage.getItem('birds_pset')||'new';}catch(e){} window.BirdsPersoSet=persoSet;
+const persoSet='new'; window.BirdsPersoSet=persoSet; // on ne joue plus qu'avec les objectifs perso recommandés
 let advSetup='std'; try{advSetup=localStorage.getItem('birds_adv')||'std';}catch(e){}
 const IMGV='20261219'; // à changer quand une image du plateau change (évite l'ancienne image en cache)
 let G=null, pending=null, aiSpeed=0, viewer=0, filterTarget=null, lastHuman=null;
@@ -358,7 +358,7 @@ const LG=window.I18N?I18N.lang:'fr', EN=LG==='en', IT=LG==='it'; const L3=(fr,en
   let autoNet=false;
   const applyMode=()=>{ const on=MODE==='online'; if(ONL()&&types.slice(1,+n.value).every(t=>t==='ai')){types[1]='h'; autoNet=true;} else if(!on&&autoNet){ if(types[1]==='h') types[1]='ai'; autoNet=false; } $('#onlpick').hidden=!on; $('#onljoin').hidden=!(on&&SUB==='join'); $('#cfg').hidden=on&&SUB==='join'; $('#go').hidden=on&&SUB==='join';
     $('#go').textContent=ONL()?'Créer la partie en ligne':'Lancer la partie'; draw();};
-  $('#psseg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===persoSet)); seg('#psseg',v=>{persoSet=v; window.BirdsPersoSet=v; try{localStorage.setItem('birds_pset',v);}catch(e){}});
+
   $('#advseg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===advSetup)); seg('#advseg',v=>{advSetup=v; try{localStorage.setItem('birds_adv',v);}catch(e){}});
   seg('#modeseg',v=>{MODE=v; applyMode();}); seg('#onlseg',v=>{SUB=v; applyMode();});
   $('#jgo').onclick=async()=>{ $('#jgo').disabled=true; setStatus(''); try{ await netJoin($('#jcode').value,$('#jname').value.trim()); } finally{ $('#jgo').disabled=false; } };
