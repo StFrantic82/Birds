@@ -10,7 +10,7 @@ const TREEC={grey:'#7d7d7d',yellow:'#e8b923',green:'#3d9a3d'};
 const BON_FR={rune:'Rune',reveal3:'Révéler 3',reveal2:'Révéler 2',seagull:'Mouette',worm:'1 ver',chick:'1 Poussin',dragonscale:'1 Écaille',elders:'Anciens +1',grow:'Éclore 1 Œuf',draw:'Piocher 1',seedOrFruit:'Graine ou fruit',buildAny:'Construire (toute île)',gatherAny:'Récolter (toute île)',expandAny:'S\'étendre (toute île)',ruinChick:'Poussin sur Ruine',brood:'Couvée',play1:'Jouer 1 carte',removeCheapest:'Retirer bâtiment'};
 const persoSet='new'; window.BirdsPersoSet=persoSet; // on ne joue plus qu'avec les objectifs perso recommandés
 let advSetup='std'; try{advSetup=localStorage.getItem('birds_adv')||'std';}catch(e){}
-const IMGV='20261219'; // à changer quand une image du plateau change (évite l'ancienne image en cache)
+const IMGV='20261223'; // à changer quand une image du plateau change (évite l'ancienne image en cache)
 let G=null, pending=null, aiSpeed=0, viewer=0, filterTarget=null, lastHuman=null;
 // Partie en ligne : role 'host' (fait tourner le moteur) ou 'guest' (affiche l'état reçu et envoie ses choix)
 const NET={role:null,db:null,user:null,uid:null,code:null,seat:-1,seats:[],gref:null,qid:0,status:'lobby',ranking:null,writing:false,dirty:false,timer:null,lastAct:{},unsub:[],canWrite:null};
